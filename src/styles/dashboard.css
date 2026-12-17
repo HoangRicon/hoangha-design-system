@@ -1,0 +1,592 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.dashboard > * {
+  grid-column: span 4;
+}
+.dashboard > .products {
+  grid-column: span 8;
+}
+.dashboard > .team {
+  grid-column: span 5;
+}
+.dashboard > .invoice-table {
+  grid-column: span 7;
+}
+.ratings,
+.overview,
+.metrics {
+  height: 443px;
+  position: relative;
+  min-width: 0;
+}
+.ratings,
+.sessions,
+.overview {
+  overflow: hidden;
+}
+.rating-text {
+  padding: 0 24px;
+}
+.score {
+  display: flex;
+  align-items: center;
+  margin: 0 0 4px;
+  gap: 0;
+}
+.score strong {
+  font-size: 38px;
+  line-height: 56px;
+  margin-inline-end: 8px;
+}
+.score button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.score button:hover {
+  transform: scale(1.12);
+}
+.rating-text .row,
+.analytics .row {
+  gap: 8px;
+}
+.rating-chart {
+  position: absolute;
+  inset: auto 0 23px;
+  height: 219px;
+  direction: ltr;
+}
+.rating-chart svg {
+  width: 100%;
+  height: 190px;
+  fill: none;
+  stroke-linecap: round;
+  color: #000;
+  overflow: visible;
+}
+.axis {
+  position: absolute;
+  inset: 0 3.4% 0 7.25%;
+  display: flex;
+  align-items: stretch;
+  color: var(--subtle);
+}
+.axis span {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: relative;
+}
+.sales-columns {
+  position: absolute;
+  inset: auto 8.3% 53px 8.3%;
+  display: flex;
+  justify-content: space-between;
+  direction: ltr;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  position: relative;
+  width: 16%;
+}
+.column:first-child {
+  margin-left: -8%;
+}
+.column:last-child {
+  margin-right: -8%;
+}
+.bar-stack {
+  display: grid;
+  gap: 6px;
+  width: 21%;
+  max-width: 12px;
+}
+.bar {
+  background: var(--secondary);
+  border-radius: 8px;
+}
+.bar + .bar {
+  background: var(--danger);
+}
+.column span,
+.week small {
+  position: absolute;
+  bottom: -33px;
+  color: var(--subtle);
+}
+.column:hover .bar {
+  filter: brightness(1.12);
+}
+.column em,
+.axis em,
+.week em,
+.heat-row em {
+  display: none;
+  position: absolute;
+  bottom: 50%;
+  padding: 6px 10px;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--heading);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--floating);
+  border-radius: var(--r);
+  pointer-events: none;
+  z-index: 3;
+}
+.column:is(:focus, :hover) em,
+.axis span em,
+.week > div:is(:hover, :focus) em,
+.heat-row > div:is(:hover, :focus) em {
+  display: block;
+}
+.column:first-child em,
+.axis span:first-child em,
+.week > div:first-child em {
+  left: 30%;
+}
+.column:last-child em,
+.axis span:last-child em,
+.week > div:last-child em,
+.heat-row > div:nth-last-child(-n + 2) em {
+  right: 30%;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 206px 1fr;
+  gap: var(--gap);
+}
+.sessions {
+  position: relative;
+}
+.sessions-line {
+  height: 80px;
+  width: 100%;
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  overflow: visible;
+}
+.order .icon-btn {
+  color: var(--subtle);
+  margin-inline-end: -2px;
+}
+.order p {
+  margin-top: 16px;
+}
+.order small {
+  margin-top: 10px;
+  gap: 6px;
+}
+.leads {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: span 2;
+}
+.leads .row,
+.order small,
+.countries small.row {
+  gap: 5px;
+}
+.ring {
+  height: 108px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  position: absolute;
+  inset-inline-end: 12%;
+  top: 51%;
+  transform: translateY(-50%);
+}
+.ring > div {
+  background: var(--surface);
+  border-radius: 50%;
+  height: 72%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 18px;
+}
+.ring strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.products-half {
+  min-width: 0;
+}
+.products-half + .products-half {
+  border-inline-start: 1px solid var(--border);
+}
+.product-list,
+.countries,
+.earning-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 24px;
+  gap: 28px;
+}
+.product-list {
+  padding-top: 24px;
+}
+.product-list .row,
+.earning-list > .row,
+.countries > .row {
+  min-height: 42px;
+}
+.product-list small,
+.earning-list small,
+.countries small,
+.team small,
+.invoice-table small {
+  display: block;
+}
+.product-list .amount {
+  font-weight: 500;
+}
+.product-list .badge {
+  margin-inline-start: -4px;
+}
+.product-list .tile .bx,
+.order .tile .bx {
+  opacity: 0.9;
+}
+.earnings,
+.stats {
+  position: relative;
+  min-height: 456px;
+}
+.earning-list {
+  gap: 16px;
+}
+.earning-list .row .row {
+  gap: 5px;
+}
+.earning-list i.bx-chevron-up {
+  color: var(--success);
+}
+.week {
+  position: absolute;
+  inset: auto 26px 51px;
+  height: 106px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.week > div {
+  height: 100%;
+  width: 8%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  position: relative;
+}
+.week > div div {
+  width: 100%;
+  background: var(--primary-soft);
+  border-radius: 5px;
+}
+.week > div:nth-child(5) div,
+.week > div:hover div {
+  background: var(--primary);
+}
+.analytics .card-head {
+  align-items: flex-start;
+}
+.analytics .btn {
+  min-height: 30px;
+  padding: 4px 13px;
+  font-size: 13px;
+}
+.analytics .row {
+  margin-top: 4px;
+}
+.heatmap {
+  padding: 22px 25px 12px 12px;
+  direction: ltr;
+}
+.heat-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 5px;
+  text-align: center;
+  color: var(--subtle);
+  line-height: 30px;
+}
+.heat-row > div {
+  height: 30px;
+  border-radius: 4px;
+  position: relative;
+}
+.heat-row:last-child {
+  margin-top: 8px;
+}
+.countries {
+  gap: 16px;
+}
+.countries small.row {
+  display: flex;
+  gap: 2px;
+  font-weight: 500;
+}
+.flag.fi {
+  border-radius: 50%;
+  background-size: cover;
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.ring.large {
+  width: 74%;
+  height: auto;
+  position: relative;
+  inset: 0;
+  margin: 32px auto 28px;
+  transform: none;
+  max-width: 265px;
+}
+.large svg {
+  width: 100%;
+}
+.large > div {
+  position: absolute;
+  font-size: 15px;
+  line-height: 22px;
+}
+.large i {
+  color: var(--success);
+  margin-bottom: 12px;
+}
+.large strong {
+  font-size: 28px;
+  line-height: 38px;
+}
+.stats > .row {
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stats small:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  margin-inline-end: 8px;
+}
+.stats small + small:before {
+  background: var(--subtle);
+}
+.invoice-table td {
+  padding-block: 8.6px;
+}
+.invoice-table button.icon-btn {
+  color: var(--text);
+}
+.team td {
+  border: 0;
+  padding: 4px 14px;
+}
+.team th {
+  border: 0;
+  padding-inline: 14px;
+}
+.team td:first-child,
+.team th:first-child {
+  padding-inline-start: 24px;
+}
+.mastercard {
+  display: flex;
+  background: var(--hover);
+  border-radius: 2px;
+  padding: 4px;
+  width: 30px;
+  justify-content: center;
+}
+.mastercard:before,
+.mastercard:after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #eb001b;
+}
+.mastercard:after {
+  background: #ff9900dd;
+  margin-inline-start: -4px;
+}
+@media (min-width: 1200px) and (max-width: 1370px) {
+  .order.pad,
+  .sessions.pad {
+    padding-inline: 18px;
+  }
+  .leads .ring {
+    inset-inline-end: 6%;
+    width: 32%;
+    height: auto;
+  }
+  .earning-list > .row,
+  .product-list > .row {
+    gap: 8px;
+  }
+  .earning-list,
+  .product-list {
+    padding-inline: 18px;
+  }
+  .earning-list .row .row {
+    gap: 1px;
+  }
+  .order .row {
+    gap: 4px;
+  }
+  .stats > .row {
+    gap: 12px;
+  }
+  .heat-row {
+    gap: 3px;
+  }
+  .score button {
+    width: 34px;
+  }
+  .product-list .badge {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 1199px) {
+  .dashboard > * {
+    grid-column: span 6;
+  }
+  .dashboard > .products,
+  .dashboard > .invoice-table,
+  .dashboard > .team {
+    grid-column: span 12;
+  }
+  .metrics {
+    grid-row: 2;
+  }
+  .earnings {
+    grid-row: 2;
+    grid-column: 7 / span 6;
+    min-height: 443px;
+  }
+  .dashboard > .stats {
+    grid-column: span 12;
+  }
+  .stats {
+    padding-bottom: 24px;
+  }
+  .stats .large {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 767px) {
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+  }
+  .dashboard > * {
+    flex-shrink: 0;
+  }
+  .products {
+    grid-template-columns: 1fr;
+  }
+  .products-half + .products-half {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .earnings {
+    height: 458px;
+  }
+  .stats {
+    min-height: 0;
+  }
+  .analytics {
+    min-height: 444px;
+  }
+  .leads .ring {
+    inset-inline-end: 8%;
+  }
+  .heat-row {
+    gap: 4px;
+  }
+  .earning-list > .row {
+    gap: 8px;
+  }
+  .product-list .row {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .score button {
+    width: 32px;
+  }
+  .leads .ring {
+    width: 86px;
+    height: auto;
+    inset-inline-end: 5%;
+  }
+  .order.pad,
+  .sessions.pad {
+    padding-inline: 14px;
+  }
+  .order .row {
+    gap: 5px;
+  }
+  .order .tile {
+    flex-shrink: 1;
+  }
+  .product-list,
+  .earning-list {
+    padding-inline: 14px;
+  }
+  .earning-list .row .row {
+    gap: 1px;
+  }
+  .stats > .row {
+    gap: 8px;
+  }
+  .rating-text .row {
+    font-size: 13px;
+  }
+}
+.fi-us {
+  background-image: url("/images/us.svg");
+}
+.fi-br {
+  background-image: url("/images/br.svg");
+}
+.fi-in {
+  background-image: url("/images/in.svg");
+}
+.fi-au {
+  background-image: url("/images/au.svg");
+}
+.fi-be {
+  background-image: url("/images/be.svg");
+}
+.fi-cn {
+  background-image: url("/images/cn.svg");
+}

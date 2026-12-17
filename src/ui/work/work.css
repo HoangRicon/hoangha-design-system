@@ -1,0 +1,518 @@
+.work-suite {
+  --work-gutter: clamp(12px, 1.1vw, 18px);
+  min-width: 0;
+  container-type: inline-size;
+}
+.work-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.work-heading {
+  gap: 9px;
+}
+.work-count {
+  background: rgb(var(--ink) / 0.07);
+  font-size: 13px;
+  min-width: 24px;
+  text-align: center;
+  border-radius: 5px;
+  font-weight: 500;
+  color: var(--text);
+  padding: 1px 6px;
+}
+.work-views {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.work-views :is(a, button) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--text);
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.work-views :is(a, button):hover {
+  background: var(--hover);
+}
+.work-views :is(a, button)[aria-current="page"],
+.work-buttons .is-filtered,
+.work-filters button {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.work-buttons,
+.work-heading {
+  flex-shrink: 0;
+}
+.work-buttons {
+  gap: 9px;
+}
+.work-buttons .btn {
+  padding-inline: 14px;
+}
+.work-filters {
+  margin: -5px 0 15px;
+}
+.work-filters button {
+  border-radius: 5px;
+  font-size: 13px;
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.work-people {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.work-people > :is(img, span) {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  position: relative;
+  transition: translate 0.18s;
+}
+.work-people > span {
+  background: color-mix(in srgb, var(--primary) 15%, var(--surface));
+  color: var(--primary);
+  font-weight: 500;
+  font-size: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.work-people > :not(:first-child) {
+  margin-inline-start: -9px;
+}
+.work-people > img:hover {
+  translate: 0 -3px;
+  z-index: 1;
+}
+.people-filter .work-people > :is(img, span) {
+  height: 34px;
+  width: 34px;
+  border-color: var(--background);
+}
+.work-board {
+  display: grid;
+  grid-template-columns: repeat(var(--lane-count, 4), minmax(243px, 1fr));
+  gap: var(--work-gutter);
+  overflow-x: auto;
+  padding: 0 5px 20px;
+  margin-inline: -5px;
+  align-items: start;
+  scroll-snap-type: x proximity;
+}
+.work-board .lane {
+  --lane-text: color-mix(in srgb, var(--lane-color) 62%, var(--heading));
+  --lane-bg: color-mix(in srgb, var(--lane-color) 10%, var(--background));
+  min-width: 0;
+  padding: 0 10px 10px;
+  border-top: 6px solid var(--lane-color);
+  border-radius: 9px;
+  background-color: var(--lane-bg);
+  box-shadow: 0 2px 6px rgb(34 48 62 / 0.07);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 180ms ease;
+}
+[data-mode="dark"] .work-board .lane {
+  --lane-bg: color-mix(in srgb, var(--lane-color) 14%, var(--background));
+  --lane-text: color-mix(in srgb, var(--lane-color) 48%, var(--heading));
+}
+.work-board .lane[data-drop="true"] {
+  background-color: color-mix(
+    in srgb,
+    var(--lane-color) 20%,
+    var(--background)
+  );
+  box-shadow: inset 0 0 0 2px var(--lane-color);
+}
+.work-board .lane > header {
+  gap: 4px;
+  padding: 9px 0 0 3px;
+  min-height: 40px;
+}
+.work-board .lane > header .grow {
+  font-size: 16px;
+  color: var(--heading);
+  font-weight: 600;
+  gap: 8px;
+  text-align: start;
+}
+.work-board .lane > header .grow span {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0 6px;
+  min-width: 22px;
+  line-height: 21px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--lane-color) 74%, #10182d);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lane-empty {
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  border-radius: var(--card-radius);
+  min-height: 118px;
+  display: grid;
+  place-items: center;
+}
+.work-board .work-check .work-track {
+  background-color: color-mix(in srgb, var(--lane-color) 17%, transparent);
+}
+.work-board .work-check .work-track i {
+  background-color: var(--lane-color);
+}
+.lane-menu-line {
+  height: 1px;
+  background: var(--border);
+  margin-block: 5px;
+}
+.lane-color-title {
+  font-size: 13px;
+  padding: 4px 12px;
+  color: var(--text);
+}
+.lane-colors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 7px;
+  padding: 4px 8px 9px;
+}
+.lane-colors [role="menuitemradio"] {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--lane-color);
+  color: white;
+  outline: none;
+}
+.lane-colors [role="menuitemradio"] > span {
+  display: flex;
+}
+.lane-colors [data-highlighted] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--lane-color);
+}
+.lane-dot,
+.time-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--tone);
+  border-radius: 100%;
+  flex: none;
+}
+.work-board .icon-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--text);
+}
+.work-board .work-card {
+  cursor: grab;
+  user-select: none;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  transition:
+    box-shadow 0.23s,
+    translate 0.23s;
+  flex: none;
+}
+.work-board .work-card:active {
+  cursor: grabbing;
+}
+.work-board .work-card:hover {
+  box-shadow: 0 4px 14px rgb(34 48 62/0.16);
+  translate: 0 -2px;
+}
+.work-card-title {
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+.work-card-title:hover {
+  color: var(--primary);
+}
+.work-description {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.work-cover {
+  width: 100%;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.work-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.work-meta > span:not(.work-people),
+.work-check span,
+.work-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.work-priority i,
+.work-meta [data-tone] {
+  color: var(--tone);
+}
+.work-meta .work-people {
+  margin-inline-start: auto;
+}
+.work-check {
+  font-size: 13px;
+  color: var(--muted);
+}
+.work-track {
+  height: 5px;
+  background: var(--primary-soft);
+  border-radius: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.work-track i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 10px;
+}
+.grid-progress {
+  min-width: 100px;
+  font-size: 13px;
+}
+.grid-progress .work-track {
+  flex: 1;
+  margin: 0;
+}
+.lane .lane-add {
+  min-height: 35px;
+  font-size: 14px;
+  justify-content: start;
+  color: var(--lane-text);
+  padding-inline: 6px;
+  margin-top: -4px;
+  margin-bottom: -3px;
+}
+.lane .lane-add:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--lane-color) 12%, transparent);
+}
+.work-drawer.drawer {
+  width: min(455px, 100vw);
+}
+.work-drawer .modal-head,
+.work-form-actions {
+  background: var(--surface);
+  position: sticky;
+  z-index: 4;
+}
+.work-drawer .modal-head {
+  top: 0;
+}
+.work-edit-fields {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.work-form-actions {
+  bottom: 0;
+  padding: 15px 24px;
+  border-block-start: 1px solid var(--border);
+}
+.work-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.work-notes.stack {
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.work-comment {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 5px;
+  background: var(--hover);
+}
+@container (max-width:1100px) {
+  .work-header {
+    gap: 12px;
+  }
+  .work-views {
+    order: 3;
+    width: 100%;
+  }
+  .work-views :is(a, button) {
+    padding-inline: 14px;
+  }
+  .work-board {
+    grid-template-columns: repeat(var(--lane-count, 4), minmax(236px, 1fr));
+  }
+}
+@container (max-width:720px) {
+  .work-board {
+    grid-template-columns: repeat(var(--lane-count, 4), min(83cqw, 310px));
+  }
+  .work-heading h1 {
+    font-size: 21px;
+  }
+  .work-heading .work-count {
+    display: none;
+  }
+  .work-buttons .btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .work-header {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .work-views :is(a, button) {
+    padding-inline: 9px;
+  }
+  .work-loading {
+    grid-template-columns: 1fr;
+  }
+  .work-loading .card:not(:first-child) {
+    display: none;
+  }
+}
+@container (max-width:350px) {
+  .work-heading h1 {
+    font-size: 19px;
+  }
+  .work-buttons {
+    gap: 3px;
+  }
+  .work-views :is(a, button) {
+    font-size: 13px;
+  }
+}
+@media (max-width: 400px) {
+  .work-edit-fields {
+    padding: 18px 15px;
+  }
+  .work-pair {
+    gap: 11px;
+  }
+  .work-form-actions {
+    padding: 12px 15px;
+  }
+  .work-pair input {
+    padding-inline: 9px;
+  }
+}
+
+.work-board .badge,
+.work-suite .grid-title + .badge,
+.ds-grid .badge {
+  color: color-mix(in srgb, var(--tone) 70%, var(--heading));
+}
+@container (max-width:560px) {
+  .work-views {
+    justify-content: space-between;
+    overflow: visible;
+    gap: 2px;
+  }
+  .work-views :is(a, button) {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 1px;
+    padding: 6px 4px;
+    line-height: 18px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .work-views :is(a, button) i {
+    font-size: 19px !important;
+  }
+  .work-heading h1 {
+    font-size: 18px;
+  }
+  .work-buttons .btn {
+    white-space: nowrap;
+  }
+  .people-filter .work-people > :not(:first-child) {
+    display: none;
+  }
+  .people-filter .work-people img {
+    width: 29px;
+    height: 29px;
+  }
+}
+@container (max-width:360px) {
+  .work-heading h1 {
+    font-size: 17px;
+  }
+  .work-buttons .btn {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+  .work-views :is(a, button) {
+    font-size: 10.5px;
+    padding-inline: 3px;
+  }
+  .work-buttons .icon-btn {
+    width: 29px;
+  }
+}
+
+@container (max-width:310px) {
+  .work-buttons .btn span {
+    display: none;
+  }
+  .work-buttons .btn {
+    min-width: 38px;
+    padding: 0;
+  }
+}

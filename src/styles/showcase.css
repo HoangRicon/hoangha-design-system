@@ -1,0 +1,526 @@
+@media (min-width: 700px) {
+  .horizontal-form.stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .horizontal-form > .row {
+    grid-column: 1/-1;
+  }
+}
+
+.kit-stack,
+.field-play,
+.kit-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.field-play {
+  padding: var(--gap);
+  gap: 26px;
+}
+.segmented {
+  display: inline-flex;
+  background: var(--hover);
+  border-radius: 6px;
+  padding: 3px;
+  gap: 2px;
+}
+.segmented button,
+.size-mode {
+  border-radius: 5px;
+  padding: 6px 13px;
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    box-shadow 0.22s;
+  font-size: 14px;
+}
+.segmented [aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 5px rgb(34 48 62/0.14);
+  color: var(--primary);
+  font-weight: 500;
+}
+.size-mode {
+  gap: 7px;
+  padding-inline: 6px;
+}
+.size-mode:hover,
+.demo-links a:hover {
+  color: var(--primary);
+}
+.play-fields,
+.control-grid,
+.kit-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.play-fields {
+  align-items: end;
+}
+.control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 16px;
+}
+.triple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.demo-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  color: var(--text);
+}
+.demo-links i {
+  color: var(--primary);
+}
+.kit-groups {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.kit-group {
+  gap: 0;
+  align-self: start;
+}
+.kit-group .card-head {
+  gap: 12px;
+  padding-bottom: 14px;
+}
+.kit-links {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 14px;
+}
+.kit-links a {
+  padding: 8px 12px;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.kit-links a i {
+  color: var(--subtle);
+  transition: transform 0.25s;
+}
+.kit-links a:hover,
+.kit-links a:focus-visible {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.kit-links a:hover i {
+  color: inherit;
+  transform: translateX(3px);
+}
+.kit-search > .row:last-child {
+  min-width: 0;
+}
+.field-gallery .example {
+  gap: 22px;
+}
+.field-gallery > .card {
+  align-self: stretch;
+}
+.field-gallery .MuiAutocomplete-root {
+  max-width: 100%;
+}
+.choice-card {
+  border: 1px solid var(--control-border);
+  border-radius: var(--r);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.23s;
+}
+.choice-card.vertical {
+  flex-direction: column;
+  text-align: center;
+}
+.choice-card img {
+  width: 100%;
+  border-radius: var(--r);
+  height: 146px;
+  object-fit: cover;
+}
+.choice-card.chosen {
+  border-color: var(--primary);
+}
+.choice-card.chosen i {
+  color: var(--primary);
+}
+.slider-pad {
+  padding: 13px 10px 0;
+}
+.joined {
+  display: flex;
+}
+.joined > :first-child .MuiOutlinedInput-root {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.joined > :last-child .MuiOutlinedInput-root {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  margin-inline-start: -1px;
+}
+.joined > :focus-within {
+  z-index: 1;
+}
+.more-examples {
+  margin-top: var(--gap);
+}
+@media (min-width: 1000px) {
+  .kit-groups {
+    display: block;
+    column-count: 3;
+    column-gap: var(--gap);
+  }
+  .kit-group {
+    break-inside: avoid;
+    margin-bottom: var(--gap);
+  }
+}
+@media (max-width: 999px) {
+  .kit-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .play-fields,
+  .control-grid,
+  .kit-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-play {
+    gap: 20px;
+  }
+  .field-play > .row > .row {
+    gap: 8px;
+  }
+  .field-play .segmented button {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  .kit-search > .row:last-child {
+    width: 100%;
+  }
+  .kit-search > .row:last-child > .MuiFormControl-root {
+    flex: 1;
+  }
+  .demo-links {
+    gap: 10px 12px;
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+  .demo-links a {
+    font-size: 13px;
+  }
+  .field-gallery > .wide {
+    min-width: 0;
+  }
+}
+
+.palette-grid,
+.shadow-grid,
+.token-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.palette-shades {
+  padding: 0 var(--gap) var(--gap);
+  display: grid;
+  gap: 8px;
+}
+.palette-shades button {
+  border-radius: var(--r);
+  padding: 14px 16px;
+  text-align: start;
+  transition: filter 0.18s;
+}
+.palette-shades button:hover {
+  filter: brightness(0.96);
+}
+.palette-shades button > .row {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.shadow-grid,
+.token-list {
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+}
+.shadow-grid button {
+  padding: 24px 12px;
+  background: var(--surface);
+  border-radius: var(--r);
+}
+.token-list span {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.chart-caption {
+  margin-top: -14px;
+}
+@media (max-width: 1100px) {
+  .palette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .palette-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-plot {
+    padding-inline: 10px 16px;
+  }
+  .report-plot .recharts-text {
+    font-size: 11px;
+  }
+}
+
+.badge-line {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 8px 4px;
+}
+.context-target {
+  border: 1px dashed var(--control-border);
+  padding: 20px;
+  border-radius: 6px;
+}
+.demo-slider {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.demo-slider .keen-slider__slide {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.demo-slider img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.activity-rail > .row {
+  padding: 12px 0;
+  position: relative;
+}
+.activity-rail > .row:not(:last-child)::before {
+  content: "";
+  width: 1px;
+  height: calc(100% - 42px);
+  position: absolute;
+  inset-inline-start: 16px;
+  top: calc(50% + 21px);
+  background: var(--border);
+}
+.activity-rail .tile {
+  border-radius: 50%;
+}
+.activity-rail.Filled .tile {
+  background: var(--tone);
+  color: white;
+}
+.activity-rail.Outlined .tile {
+  background: none;
+  border: 1px solid;
+}
+@media (min-width: 768px) {
+  .activity-rail.Centered > .row {
+    width: calc(50% + 17px);
+    margin-inline-start: calc(50% - 17px);
+  }
+  .activity-rail.Centered > .row:nth-child(even) {
+    margin-inline-start: 0;
+    flex-direction: row-reverse;
+    text-align: end;
+  }
+  .activity-rail.Centered > .row:nth-child(even)::before {
+    inset-inline-start: auto;
+    inset-inline-end: 17px;
+  }
+}
+
+.auth-split {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(460px, 37%);
+}
+.auth-split > aside {
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+  text-align: center;
+  min-width: 0;
+  padding: 36px;
+}
+.auth-split aside > div {
+  max-width: 480px;
+}
+.auth-split aside img {
+  width: min(100%, 440px);
+  margin: 0 auto 22px;
+}
+.auth-split .auth {
+  background: var(--surface);
+}
+.auth-split .auth-card {
+  box-shadow: none;
+}
+.register-flow {
+  width: min(100%, 680px);
+  min-width: 0;
+}
+.register-flow > .brand {
+  justify-content: center;
+}
+.register-flow > a:last-child {
+  text-align: center;
+}
+.wizard-layout {
+  gap: 28px;
+}
+.wizard-layout.vertical {
+  flex-direction: row;
+}
+.wizard-layout.vertical > .MuiStepper-root {
+  align-self: flex-start;
+  min-width: 145px;
+}
+.award-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: var(--gap);
+}
+.award-card img {
+  max-width: 36%;
+  max-height: 210px;
+  object-fit: contain;
+}
+.kit-search > .row:last-child {
+  flex-wrap: nowrap;
+}
+@media (max-width: 899px) {
+  .auth-split {
+    display: block;
+  }
+  .auth-split > aside {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .wizard-layout.vertical {
+    flex-direction: column;
+  }
+  .wizard-layout > .MuiStepper-horizontal {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .wizard-layout .MuiStep-root {
+    padding-inline: 3px;
+  }
+  .wizard-layout .MuiStepLabel-label {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .wizard-layout .MuiStepIcon-root {
+    width: 20px;
+    height: 20px;
+  }
+  .wizard-layout .MuiStepLabel-iconContainer {
+    padding-inline-end: 4px;
+  }
+  .wizard-layout .MuiStepConnector-horizontal {
+    min-width: 5px;
+  }
+  .kit-search > .row:last-child > .MuiFormControl-root {
+    width: auto;
+  }
+  .award-card .tile {
+    max-width: 52px;
+    max-height: 52px;
+  }
+}
+@media (max-width: 450px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .award-card img {
+    display: none;
+  }
+}
+
+.preset-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: stretch;
+}
+.preset-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  align-content: start;
+  padding-block: 10px;
+}
+.preset-stage {
+  background: var(--canvas);
+  padding: var(--gap);
+  border-radius: var(--r);
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+.preset-editor summary {
+  cursor: pointer;
+  color: var(--primary);
+}
+.preset-editor pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  background: var(--hover);
+  padding: 16px;
+  border-radius: var(--r);
+}
+@media (max-width: 760px) {
+  .preset-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preset-editor .segmented {
+    flex-wrap: wrap;
+  }
+  .preset-editor .segmented button {
+    padding: 5px 7px;
+    font-size: 13px;
+  }
+  .preset-editor > .pad,
+  .preset-stage {
+    padding: 14px;
+  }
+  .preset-editor .preset-stage .card {
+    padding: 16px;
+  }
+}

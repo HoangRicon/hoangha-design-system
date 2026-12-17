@@ -1,0 +1,214 @@
+.time-scroll {
+  overflow: auto;
+  max-height: 680px;
+}
+.time-canvas {
+  min-width: var(--min);
+  --left: 262px;
+}
+.time-line {
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.time-info {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 57px;
+  font-size: 14px;
+  z-index: 2;
+  border-inline-end: 1px solid var(--border);
+}
+.time-info button {
+  text-align: start;
+  gap: 8px;
+  color: var(--heading);
+}
+.time-info button:hover {
+  color: var(--primary);
+}
+.time-info small {
+  color: var(--muted);
+  flex: none;
+}
+.time-days {
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  font-variant-numeric: tabular-nums;
+}
+.time-days > span {
+  border-inline-end: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 13px;
+}
+.time-days .is-weekend {
+  background: rgb(var(--ink) / 0.025);
+}
+.time-days span[data-hover="true"] {
+  background: var(--primary-soft);
+}
+.time-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.time-head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.time-days .is-today {
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  color: var(--primary);
+}
+.time-days .is-today b,
+.time-days .is-today small {
+  color: var(--primary);
+}
+.time-track {
+  position: relative;
+  display: grid;
+}
+.time-track .is-today:after {
+  position: absolute;
+  content: "";
+  inset: 0 50%;
+  width: 1px;
+  background: var(--primary);
+  opacity: 0.32;
+}
+.gantt-bar {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  height: 28px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tone) 18%, var(--surface));
+  color: var(--heading);
+  font-weight: 500;
+  font-size: 12px;
+  overflow: hidden;
+  cursor: grab;
+}
+.gantt-bar:hover {
+  box-shadow: 0 0 0 1px var(--tone);
+}
+.gantt-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--tone) 62%, transparent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+[dir="rtl"] .gantt-bar i {
+  inset: 0 0 0 auto;
+}
+.gantt-bar span {
+  position: relative;
+  pointer-events: none;
+  color: var(--heading);
+}
+.time-legend {
+  padding: 15px 22px;
+  font-size: 13px;
+  gap: 12px 20px;
+}
+.time-legend > span,
+.work-assigned {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.time-legend .muted {
+  margin-inline-start: auto;
+}
+.resource-group .time-info {
+  min-height: 74px;
+}
+.resource-cell {
+  color: var(--muted);
+}
+.resource-cell.light,
+.resource-cell.busy,
+.resource-cell.over {
+  background: color-mix(in srgb, var(--load) 13%, transparent);
+  color: color-mix(in srgb, var(--load) 62%, var(--heading));
+  font-weight: 500;
+}
+.resource-cell.light {
+  --load: var(--success);
+}
+.resource-cell.busy {
+  --load: var(--primary);
+}
+.resource-cell.over {
+  --load: var(--danger);
+}
+.work-assigned {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.work-assigned button {
+  background: var(--tint);
+  color: color-mix(in srgb, var(--tone) 68%, var(--heading));
+  font-size: 13px;
+  border-radius: 5px;
+  padding: 3px 9px;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-assigned button:hover {
+  color: var(--heading);
+}
+@container (max-width:720px) {
+  .time-canvas {
+    --left: 159px;
+    min-width: calc(var(--min) - 115px);
+  }
+  .time-info {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .time-info .work-people {
+    display: none;
+  }
+  .time-info .row {
+    gap: 0;
+  }
+  .time-info small {
+    font-size: 11px;
+  }
+  .timeline-card > header {
+    padding: 16px 12px;
+    justify-content: center;
+  }
+  .timeline-card .plan-prev h2 {
+    font-size: 16px;
+  }
+  .time-legend .muted {
+    margin: 0;
+  }
+  .time-legend {
+    padding: 12px;
+    gap: 8px 12px;
+  }
+  .work-assigned button {
+    max-width: 140px;
+  }
+}

@@ -1,0 +1,304 @@
+.spinner {
+  display: inline-block;
+  color: var(--tone, currentColor);
+  width: 22px;
+  height: 22px;
+  border: 3px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: rotate 0.8s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Các trường dùng cùng kích thước, màu và chuyển động trong form lẫn thư viện. */
+.field-eye {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 21px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-inline-end: -6px;
+}
+.field-eye:hover {
+  background: var(--hover);
+}
+.MuiFormControl-root,
+.MuiAutocomplete-root {
+  min-width: 0;
+}
+.MuiAutocomplete-root .MuiAutocomplete-inputRoot .MuiAutocomplete-input {
+  min-width: 34px;
+}
+.MuiInputBase-root .MuiInputBase-input {
+  font-size: 15px;
+}
+.dialog .MuiAutocomplete-popper {
+  pointer-events: auto;
+}
+.MuiAutocomplete-popper {
+  pointer-events: auto;
+}
+
+.drop-target {
+  min-height: 206px;
+  border: 1px dashed var(--control-border);
+  padding: 24px;
+  background: var(--hover);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: var(--r);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.23s,
+    border-color 0.23s;
+}
+.drop-target i {
+  color: var(--primary);
+}
+.drop-target:is(:focus-visible, :hover, .dragging) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.drop-target:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+.drop-target.reject {
+  border-color: var(--danger);
+}
+.editor {
+  border-radius: var(--r);
+  border: 1px solid var(--control-border);
+  overflow: hidden;
+}
+.editor:focus-within {
+  border-color: var(--primary);
+}
+.editor > .row {
+  padding: 6px 10px;
+  gap: 3px;
+  border-bottom: 1px solid var(--border);
+}
+.editor [aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.editor .tiptap {
+  min-height: 162px;
+  padding: 16px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.editor .tiptap blockquote {
+  border-inline-start: 3px solid var(--primary);
+  padding-inline: 12px;
+  margin-inline: 0;
+}
+.editor .tiptap :is(h2, p) {
+  margin-block-end: 6px;
+}
+.editor-pending {
+  height: 214px;
+}
+.busy-area {
+  position: relative;
+  isolation: isolate;
+}
+.busy-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border-radius: var(--r);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+.busy-cover[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.busy-cover > div {
+  font-weight: 500;
+  color: var(--heading);
+}
+.loading-preview,
+.empty-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 180px;
+  justify-content: center;
+}
+.empty-preview {
+  align-items: center;
+}
+.progress-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.progress-dial b {
+  position: absolute;
+  font-size: 14px;
+}
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding-inline: 8px;
+}
+.loading-dots i {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: bounce-dot 1.15s infinite ease-in-out;
+}
+.loading-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loading-dots i:last-child {
+  animation-delay: 0.3s;
+}
+@keyframes bounce-dot {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  34% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+.btn[aria-busy="true"] {
+  position: relative;
+  color: transparent;
+  opacity: 0.84;
+  cursor: wait;
+  pointer-events: none;
+}
+.btn[aria-busy="true"] > *:not(.button-indicator) {
+  visibility: hidden;
+}
+.button-indicator {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.button-indicator .spinner {
+  height: 19px;
+  width: 19px;
+  border-width: 2px;
+}
+.solid .button-indicator .spinner {
+  color: white;
+}
+
+.report-plot {
+  padding: 0 24px 24px;
+  overflow: hidden;
+  min-width: 0;
+}
+.chart-legend {
+  gap: 10px 22px;
+  margin: 0 0 16px;
+}
+.chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.chart-legend button[aria-pressed="false"] {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+.chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.report-plot svg {
+  overflow: visible;
+}
+
+.toast {
+  white-space: pre-line;
+  width: max-content;
+  overflow-wrap: anywhere;
+  z-index: 1550;
+}
+.toast[data-tone] {
+  background: var(--surface);
+  color: var(--heading);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--tone);
+  gap: 12px;
+}
+.toast[data-tone] > i {
+  color: var(--tone);
+}
+.toast[data-position^="top"] {
+  top: 24px;
+  bottom: auto;
+}
+.toast[data-position$="right"] {
+  left: auto;
+  right: 24px;
+  transform: none;
+  max-width: calc(100vw - 48px);
+}
+.toast .spinner {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast[data-effect="flip"] {
+    animation: toast-turn 440ms var(--ease-enter) both;
+  }
+}
+@keyframes toast-turn {
+  from {
+    opacity: 0;
+    rotate: x 78deg;
+  }
+  to {
+    opacity: 1;
+    rotate: x 0deg;
+  }
+}
+
+.MuiInputAdornment-root.search-icon {
+  width: 20px;
+  justify-content: center;
+  margin-inline: 0 8px;
+  pointer-events: none;
+}
+.MuiInputLabel-root.search-floating-label[data-shrink="false"] {
+  translate: 28px 0;
+  max-width: calc(100% - 56px);
+}
+[dir="rtl"] .MuiInputLabel-root.search-floating-label[data-shrink="false"] {
+  translate: -28px 0;
+}
+.MuiInputLabel-root.search-floating-label {
+  transition:
+    color 220ms ease,
+    transform 250ms cubic-bezier(0.2, 0, 0, 1),
+    translate 250ms cubic-bezier(0.2, 0, 0, 1),
+    max-width 250ms ease;
+}

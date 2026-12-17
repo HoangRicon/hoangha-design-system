@@ -1,0 +1,112 @@
+/* Kích thước và thanh cuộn chung cho menu của Radix, MUI và các vùng cuộn. */
+:root {
+  --scroll-thumb: rgb(var(--ink) / 0.24);
+}
+:where(
+  html,
+  body,
+  .popup,
+  .dialog,
+  .MuiMenu-paper,
+  .MuiAutocomplete-listbox,
+  .MuiPopover-paper,
+  .table-wrap,
+  .scroll-area,
+  .fc-scroller,
+  .results,
+  .horizontal-nav .subnav,
+  .nav-scroll
+) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+:where(
+  .popup,
+  .MuiMenu-paper,
+  .MuiAutocomplete-listbox,
+  .MuiPopover-paper,
+  .table-wrap,
+  .scroll-area,
+  .fc-scroller,
+  .dialog,
+  .results
+) {
+  overscroll-behavior: contain;
+}
+.popup.menu {
+  max-block-size: min(
+    340px,
+    var(--radix-dropdown-menu-content-available-height, 80dvh)
+  );
+}
+.popup:not(.menu) {
+  max-block-size: min(
+    80dvh,
+    var(--radix-popover-content-available-height, 80dvh)
+  );
+}
+.popup.menu,
+.MuiMenu-paper .MuiMenu-list,
+.MuiAutocomplete-paper .MuiAutocomplete-listbox {
+  padding: 5px;
+}
+.MuiMenu-paper.anchored-menu {
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  transform-origin: top center !important;
+}
+.MuiMenu-paper.anchored-menu[data-side="top"] {
+  transform-origin: bottom center !important;
+}
+.MuiAutocomplete-paper .MuiAutocomplete-listbox {
+  max-height: min(310px, var(--list-height, 45dvh));
+}
+.MuiAutocomplete-popper[data-popper-placement^="top"] .MuiAutocomplete-paper {
+  transform-origin: bottom;
+  animation-name: menu-appear;
+}
+.MuiAutocomplete-popper .MuiAutocomplete-paper {
+  animation: menu-appear 180ms var(--ease-standard);
+  transform-origin: top;
+}
+@keyframes menu-appear {
+  from {
+    opacity: 0;
+    scale: 1 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.popup.menu .option,
+.MuiMenu-list .MuiMenuItem-root,
+.MuiAutocomplete-paper .MuiAutocomplete-option {
+  min-height: 36px;
+  padding: 6px 12px;
+  font: 400 14px/22px var(--font);
+  border-radius: 5px;
+}
+.MuiMenu-list .MuiListSubheader-root {
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 12px/30px var(--font);
+  padding-inline: 12px;
+}
+.MuiMenu-list .MuiMenuItem-root:is(:hover, .Mui-focusVisible),
+.MuiAutocomplete-paper .MuiAutocomplete-option.Mui-focused {
+  background-color: var(--hover);
+}
+.MuiMenu-list .MuiMenuItem-root.Mui-selected,
+.MuiAutocomplete-paper .MuiAutocomplete-option[aria-selected="true"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.MuiSelect-icon,
+.MuiAutocomplete-popupIndicator svg {
+  color: var(--text);
+}
+.anchored-menu:not([data-side]) {
+  opacity: 0 !important;
+}

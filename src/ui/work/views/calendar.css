@@ -1,0 +1,393 @@
+.planner {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  overflow: hidden;
+}
+.planner > aside {
+  border-inline-end: 1px solid var(--border);
+}
+.plan-add,
+.plan-mini,
+.plan-filter {
+  padding: 20px;
+}
+.plan-add {
+  border-bottom: 1px solid var(--border);
+}
+.plan-add button {
+  width: 100%;
+}
+.plan-mini {
+  padding: 12px 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.plan-mini header {
+  margin-block: 3px 12px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.plan-mini .icon-btn {
+  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  background: var(--hover);
+}
+.mini-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px 1px;
+  font-size: 12px;
+  text-align: center;
+}
+.mini-days > * {
+  line-height: 30px;
+  font-weight: 400;
+}
+.mini-days button {
+  border-radius: 5px;
+}
+.mini-days button:hover,
+.mini-days [aria-current="date"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.mini-days [aria-pressed="true"] {
+  color: white;
+  background: var(--primary);
+}
+.plan-filter {
+  display: grid;
+  gap: 15px;
+}
+.plan-filter label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.plan-filter input {
+  accent-color: var(--tone, var(--primary));
+}
+.plan-main {
+  min-width: 0;
+  overflow: hidden;
+}
+.plan-main > header {
+  padding: 20px 18px;
+  min-height: 79px;
+  gap: 10px;
+}
+.plan-prev {
+  gap: 2px;
+}
+.plan-prev .icon-btn {
+  width: 31px;
+  height: 31px;
+}
+.plan-prev h2 {
+  margin-inline-start: 8px;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+.plan-main .plan-today {
+  padding-inline: 8px;
+  font-size: 14px;
+}
+.plan-modes {
+  display: inline-flex;
+  background: var(--primary-soft);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.plan-modes button {
+  color: var(--primary);
+  padding: 8px 13px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.plan-modes button + button {
+  border-inline-start: 1px solid var(--primary-soft);
+}
+.plan-modes button[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+.plan-modes button:hover:not([aria-pressed="true"]) {
+  background: var(--primary-soft);
+}
+.plan-mobile,
+.work-buttons .calendar-add-mobile {
+  display: none;
+}
+.planner .fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: var(--hover);
+  --fc-neutral-text-color: var(--muted);
+  --fc-today-bg-color: rgb(var(--ink)/0.045);
+  --fc-list-event-hover-bg-color: var(--hover);
+  --fc-now-indicator-color: var(--danger);
+  --fc-highlight-color: var(--primary-soft);
+  font: 400 14px/1.45 var(--font);
+}
+.planner .fc a {
+  color: inherit;
+  cursor: pointer;
+}
+.planner .fc :is(th, td) {
+  padding: 0;
+  height: auto;
+  text-align: inherit;
+  white-space: normal;
+  font-size: 14px;
+  border-color: var(--border);
+  text-transform: none;
+}
+.planner .fc tr:hover {
+  background: unset;
+}
+.planner .fc table {
+  border-collapse: collapse;
+}
+.planner .fc .fc-scrollgrid {
+  border-inline-start: 0;
+  border-block-end: 0;
+}
+.planner .fc .fc-scrollgrid-section > td,
+.planner .fc .fc-scrollgrid-section > th {
+  border-inline-end: 0;
+}
+.planner .fc th.fc-col-header-cell {
+  text-align: center;
+  font-weight: 500;
+}
+.planner .fc .fc-col-header-cell-cushion {
+  padding: 11px 1px;
+}
+.planner .fc .fc-daygrid-day-top {
+  flex-direction: row;
+  padding: 4px 6px 2px;
+}
+.planner .fc .fc-daygrid-day-number {
+  padding: 3px;
+}
+.planner .fc .fc-daygrid-day-frame {
+  min-height: 108px;
+}
+.planner .fc .fc-daygrid-day-events {
+  margin-bottom: 8px;
+}
+.planner .fc .fc-daygrid-event {
+  margin: 2px 4px;
+}
+.planner .fc :is(.fc-daygrid-event, .fc-timegrid-event) {
+  padding: 3px 6px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  border: 0;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  color: var(--event-fg);
+  background: color-mix(in srgb, var(--event-color) 16%, var(--surface));
+  overflow: hidden;
+}
+.planner .fc .fc-event {
+  --event-color: var(--primary);
+  --event-fg: color-mix(in srgb, var(--event-color) 80%, var(--heading));
+  --fc-event-text-color: var(--event-fg);
+  --fc-event-border-color: var(--event-color);
+}
+.planner .fc .event-info {
+  --event-color: var(--info);
+}
+.planner .fc .event-warning {
+  --event-color: var(--warning);
+}
+.planner .fc .event-success {
+  --event-color: var(--success);
+}
+.planner .fc .event-danger {
+  --event-color: var(--danger);
+}
+.planner .fc .fc-daygrid-event-dot {
+  display: none;
+}
+.planner .fc .fc-event-title {
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.planner .fc .fc-event-main {
+  min-width: 0;
+}
+.planner .fc .fc-daygrid-more-link {
+  font-size: 12px;
+  color: var(--primary);
+  margin: 0 6px;
+}
+.planner .fc .fc-timegrid-slot {
+  height: 31px;
+}
+.planner .fc .fc-list-event td {
+  padding: 10px 12px;
+}
+.planner .fc .fc-list-day-cushion {
+  padding: 10px 14px;
+}
+.planner .fc .fc-timegrid-slot-label,
+.planner .fc .fc-timegrid-axis {
+  font-size: 12px;
+}
+[dir="rtl"] :is(.plan-prev, .plan-mini header) .icon-btn i {
+  transform: scaleX(-1);
+}
+@container (max-width:1030px) {
+  .planner {
+    grid-template-columns: 215px minmax(0, 1fr);
+  }
+  .plan-main > header {
+    padding: 15px 12px;
+  }
+  .plan-mini {
+    padding-inline: 9px;
+  }
+  .plan-modes button {
+    padding-inline: 10px;
+  }
+  .plan-prev h2 {
+    font-size: 17px;
+  }
+}
+@container (max-width:890px) {
+  .planner {
+    display: block;
+  }
+  .planner > aside {
+    display: none;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+  }
+  .planner > aside[data-open="true"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .plan-mobile,
+  .work-buttons .calendar-add-mobile {
+    display: inline-flex;
+  }
+  .plan-add {
+    display: none;
+  }
+  .plan-mini {
+    border: 0;
+  }
+  .plan-filter {
+    padding: 16px;
+  }
+  .plan-main > header {
+    padding: 16px;
+  }
+  .plan-main .plan-today {
+    min-height: 28px;
+  }
+  .plan-main .plan-prev {
+    justify-content: start;
+  }
+}
+@container (max-width:580px) {
+  .plan-main > header {
+    padding: 12px;
+    justify-content: center;
+  }
+  .plan-filter {
+    gap: 8px;
+  }
+  .plan-main .plan-modes button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .planner > aside[data-open="true"] {
+    grid-template-columns: 1fr;
+  }
+  .plan-mini {
+    display: none;
+  }
+  .planner .fc .fc-daygrid-day-frame {
+    min-height: 75px;
+  }
+  .planner .fc .fc-daygrid-day-top {
+    padding: 2px 3px;
+  }
+  .planner .fc .fc-daygrid-event {
+    font-size: 11px;
+    min-height: 14px;
+    padding: 1px 2px;
+    margin-inline: 1px;
+  }
+  .planner .fc .fc-event-time {
+    display: none;
+  }
+  .planner .fc .fc-daygrid-more-link {
+    font-size: 10px;
+    margin-inline: 1px;
+  }
+  .planner .fc :is(th, td) {
+    font-size: 12px;
+  }
+  .planner .fc .fc-list-event td {
+    padding: 7px 4px;
+  }
+  .planner .fc .fc-timegrid-slot-label {
+    font-size: 10px;
+  }
+}
+
+.planner .fc .fc-daygrid-day {
+  border: 1px solid var(--border);
+}
+.planner .fc .fc-daygrid-event,
+.planner .fc .fc-timegrid-event {
+  color: color-mix(in srgb, var(--event-color) 62%, var(--heading));
+}
+.plan-modes button {
+  white-space: nowrap;
+}
+@container (max-width:580px) {
+  .plan-main > header > .row:last-child {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .plan-main .plan-modes {
+    flex-shrink: 0;
+  }
+  .plan-main .plan-modes button {
+    padding-inline: 8px;
+  }
+  .plan-today {
+    font-size: 13px !important;
+    padding-inline: 3px !important;
+  }
+}
+
+@container (max-width: 320px) {
+  .plan-main .plan-modes button {
+    padding-inline: 6px;
+  }
+  .plan-main .plan-prev h2 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .plan-main .plan-prev .icon-btn {
+    flex-shrink: 0;
+  }
+}
+
+.planner .fc .event-secondary {
+  --event-color: var(--secondary);
+}

@@ -1,0 +1,190 @@
+:root {
+  --control-height-sm: 30px;
+  --control-height-md: 38px;
+  --control-height-lg: 46px;
+  --radius-rounded: calc(var(--r) * 2);
+  --radius-pill: 999px;
+}
+.btn[data-size="sm"] {
+  min-height: var(--control-height-sm);
+  padding: 4px 12px;
+  font-size: 13px;
+  gap: 5px;
+}
+.btn[data-size="md"] {
+  min-height: var(--control-height-md);
+}
+.btn[data-size="lg"] {
+  min-height: var(--control-height-lg);
+  padding: 10px 24px;
+  font-size: 16px;
+}
+.btn[data-block] {
+  width: 100%;
+}
+:is(.btn, .badge, .avatar)[data-shape="rounded"] {
+  border-radius: var(--radius-rounded);
+}
+:is(.btn, .badge)[data-shape="pill"] {
+  border-radius: var(--radius-pill);
+}
+.avatar[data-shape="square"] {
+  border-radius: 0;
+}
+.badge[data-size="sm"] {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 1px 7px;
+}
+.badge[data-size="lg"] {
+  font-size: 15px;
+  line-height: 22px;
+  padding: 4px 12px;
+}
+.badge[data-variant="solid"] {
+  color: white;
+  background: var(--tone);
+}
+.badge[data-variant="outline"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.badge[data-variant="dot"] {
+  background: transparent;
+  color: var(--text);
+  gap: 7px;
+  padding-inline: 0;
+}
+.badge[data-variant="dot"]::before {
+  content: "";
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.card[data-variant="outline"] {
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+.card[data-variant="flat"] {
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+.card[data-variant="elevated"] {
+  box-shadow: var(--floating);
+  border: 1px solid transparent;
+}
+.card[data-padding="none"] {
+  padding: 0;
+}
+.card[data-padding="sm"] {
+  padding: calc(var(--unit) * 3);
+}
+.card[data-padding="md"] {
+  padding: var(--card-padding);
+}
+.card[data-padding="lg"] {
+  padding: calc(var(--unit) * 8);
+}
+
+.ds-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.ds-fields > div {
+  min-width: 0;
+}
+.ds-fields > [data-wide] {
+  grid-column: 1/-1;
+}
+@media (min-width: 700px) {
+  .ds-fields[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-fields[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds-fields[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ds-fields > div > label.row {
+  min-height: var(--control-height-md);
+}
+
+.option[data-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.dialog[data-size] {
+  max-width: calc(100vw - 32px);
+}
+.drawer[data-size] {
+  max-width: 100vw;
+}
+.dialog[data-size="sm"] {
+  width: 360px;
+}
+.dialog[data-size="md"] {
+  width: 520px;
+}
+.dialog[data-size="lg"] {
+  width: 720px;
+}
+.dialog[data-size="xl"] {
+  width: 960px;
+}
+.dialog[data-size="full"] {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  border-radius: 0;
+}
+[data-tabs="underline"] .tab[data-state="active"] {
+  color: var(--primary);
+  background: transparent;
+  box-shadow: inset 0 -2px var(--primary);
+  border-radius: 0;
+}
+[data-tabs="tonal"] .tab[data-state="active"] {
+  color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: none;
+}
+
+.ds-message {
+  align-items: center;
+  padding: var(--card-padding);
+  color: var(--muted);
+}
+.ds-message[role="alert"] > i {
+  color: var(--danger);
+}
+
+:root[data-contrast="true"],
+:root[data-contrast="true"] .sidebar {
+  --heading: rgb(var(--ink));
+  --text: rgb(var(--ink)/0.96);
+  --muted: rgb(var(--ink)/0.85);
+  --subtle: rgb(var(--ink)/0.75);
+  --border: rgb(var(--ink)/0.3);
+  --control-border: rgb(var(--ink)/0.6);
+}
+[data-contrast="true"] :is(.badge, .tonal, .outline, .text, .alert) {
+  color: var(--heading);
+}
+[data-contrast="true"]
+  :is(.success, .danger, .primary, a, .active > .nav-item) {
+  color: var(--heading);
+  font-weight: 600;
+}
+[data-contrast="true"] a:not(.nav-item, .brand) {
+  text-decoration: underline;
+}
+[data-contrast="true"]
+  :is(.solid, .tab[data-state="active"], .nav-item b, .gear) {
+  background: var(--heading);
+  color: var(--surface);
+}

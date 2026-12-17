@@ -1,0 +1,456 @@
+/* Nhịp chuyển động dùng chung. Giữ nguyên bố cục khi tắt hiệu ứng. */
+:root {
+  /* Chỉ chuyển cảnh ở phần nội dung, giữ nền và thanh điều hướng đứng yên. */
+  view-transition-name: none;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-hover: 160ms;
+  --motion-group: 250ms;
+  --motion-popup: 300ms;
+  --motion-drawer: 500ms;
+  --motion-route: 320ms;
+  --motion-chart: 750ms;
+}
+:root:not([data-motion="ready"]) * {
+  transition: none !important;
+}
+.sidebar .subnav {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.subnav-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.sidebar .expanded > .subnav {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.sidebar .expanded > .nav-item .bx-chevron-right {
+  rotate: 90deg;
+}
+[dir="rtl"] .sidebar .expanded > .nav-item .bx-chevron-right {
+  rotate: -90deg;
+}
+.sidebar .brand-row {
+  overflow: hidden;
+}
+.sidebar .brand {
+  white-space: nowrap;
+}
+.nav-label::before {
+  flex-shrink: 0;
+}
+@media (min-width: 1200px) {
+  [data-layout="collapsed"]
+    .sidebar:is(:not(:hover), [data-ignore-hover]):not(:has(:focus-visible))
+    .subnav {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .topbar,
+  .card,
+  .dialog,
+  .popup,
+  .modal-head,
+  .ring > div,
+  .tile,
+  .badge,
+  .swatches > button,
+  .frame,
+  .switch,
+  .tab {
+    transition:
+      background-color var(--motion-group) ease,
+      color var(--motion-group) ease,
+      border-color var(--motion-group) ease,
+      box-shadow var(--motion-group) ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  .muted,
+  .subtle,
+  .primary,
+  .score button,
+  .brand,
+  .option,
+  .nav-item,
+  .icon-btn,
+  .btn,
+  .accordion > button {
+    transition:
+      background-color var(--motion-hover) ease-in-out,
+      color var(--motion-hover) ease-in-out,
+      transform 135ms ease,
+      box-shadow var(--motion-hover) ease,
+      filter var(--motion-hover) ease;
+  }
+  .btn:active:not(:disabled),
+  .icon-btn:active {
+    scale: 0.97;
+  }
+  .btn,
+  .icon-btn {
+    transition-property:
+      background-color, color, transform, box-shadow, filter, scale;
+    transition-duration: var(--motion-hover);
+  }
+  .progress > div {
+    transition: width 400ms var(--ease-standard);
+  }
+  .sidebar .subnav {
+    transition:
+      grid-template-rows var(--motion-group) ease,
+      opacity 180ms ease,
+      visibility var(--motion-group);
+  }
+  .sidebar .nav-item > .bx-chevron-right {
+    transition:
+      rotate 150ms ease-in-out,
+      opacity 120ms ease-in-out,
+      translate 120ms ease-in-out;
+  }
+  .subnav i {
+    transition:
+      transform var(--motion-group) ease-in-out,
+      box-shadow var(--motion-group),
+      background-color var(--motion-group);
+  }
+  .sidebar .nav-item span,
+  .sidebar .nav-item b,
+  .nav-label span,
+  .brand span,
+  .nav-label::before {
+    transition:
+      opacity 120ms ease-in-out,
+      translate 140ms ease-in-out;
+  }
+  .collapse {
+    transition: opacity 140ms ease;
+  }
+  .collapse i {
+    transition:
+      rotate var(--motion-group) var(--ease-standard),
+      background-color var(--motion-group);
+  }
+  .sidebar {
+    transition:
+      background-color var(--motion-group),
+      border-color var(--motion-group),
+      color var(--motion-group),
+      width var(--motion-group) ease-in-out,
+      box-shadow var(--motion-group);
+  }
+  .menu-backdrop {
+    transition:
+      opacity 320ms var(--ease-standard),
+      visibility 320ms;
+  }
+  @media (min-width: 1200px) {
+    .workspace {
+      transition: margin-inline-start var(--motion-group) ease-in-out;
+    }
+  }
+  @media (max-width: 1199px) {
+    .sidebar {
+      transition:
+        transform 360ms var(--ease-standard),
+        visibility 360ms,
+        background-color var(--motion-group);
+    }
+  }
+  /* Radix giữ phần tử đến khi animation đóng kết thúc. */
+  .popup {
+    transform-origin: var(--radix-popper-transform-origin, top right);
+  }
+  .popup[data-state="open"] {
+    animation: popup-in var(--motion-popup) var(--ease-standard) both;
+  }
+  .popup[data-state="closed"] {
+    animation: popup-out 210ms var(--ease-standard) both;
+    pointer-events: none;
+  }
+  .overlay[data-state="open"] {
+    animation: fade-in var(--motion-popup) var(--ease-standard) both;
+  }
+  .overlay[data-state="closed"] {
+    animation: fade-out 240ms var(--ease-standard) both;
+  }
+  .dialog:not(.drawer)[data-state="open"] {
+    animation: modal-in 330ms var(--ease-enter) backwards;
+  }
+  .dialog:not(.drawer)[data-state="closed"] {
+    animation: modal-out 220ms var(--ease-standard) both;
+  }
+  .drawer {
+    --edge: calc(100% + 32px);
+    transition:
+      transform var(--motion-drawer) var(--ease-standard),
+      background-color var(--motion-group) ease,
+      color var(--motion-group) ease;
+  }
+  [dir="rtl"] .drawer {
+    --edge: calc(-100% - 32px);
+  }
+  .drawer[data-state="open"] {
+    transform: none;
+  }
+  @starting-style {
+    .drawer[data-state="open"] {
+      transform: translateX(var(--edge));
+    }
+  }
+  /* Dùng transition để đảo chiều từ đúng vị trí nếu bấm đóng khi đang mở. */
+  .drawer[data-state="closed"] {
+    transform: translateX(var(--edge));
+    animation: keep-drawer var(--motion-drawer) linear;
+  }
+  .overlay.customizer[data-state="closed"] {
+    animation-duration: var(--motion-drawer);
+  }
+  .tab-body[data-state="active"],
+  .toast,
+  .tooltip {
+    animation: popup-in 220ms var(--ease-standard) both;
+  }
+  .accordion > button i {
+    transition: transform 220ms ease;
+  }
+  .accordion > div {
+    overflow: hidden;
+    padding: 0;
+  }
+  .accordion > div > div {
+    padding-top: 10px;
+  }
+  .accordion > div[data-state="open"] {
+    animation: unfold var(--motion-group) ease;
+  }
+  .accordion > div[data-state="closed"] {
+    animation: fold var(--motion-group) ease;
+  }
+  /* Giữ đầu trang thẳng hàng khi hai trang có chiều cao khác nhau. */
+  ::view-transition-group(page-content) {
+    animation: none;
+  }
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    height: 100%;
+    object-fit: none;
+    object-position: top left;
+    animation-duration: var(--motion-route);
+    animation-timing-function: var(--ease-standard);
+    /* Ảnh cũ phải tiếp tục trong suốt cho đến khi trình duyệt gỡ lớp ảnh. */
+    animation-fill-mode: both;
+  }
+  /* Ảnh của main nằm trên các phần tử thông thường, kể cả khi chúng có z-index.
+     Giữ menu đang trượt và nút nổi ở phía trên trong suốt quá trình chuyển. */
+  .gear {
+    view-transition-name: theme-trigger;
+    view-transition-class: fixed-ui;
+  }
+  /* Giữ sidebar thật dưới con trỏ. Ảnh chuyển trang chỉ phủ phần bên ngoài. */
+  @media (min-width: 1200px) {
+    :root[data-layout="collapsed"]:not([data-theme-switching]):has(
+        .sidebar:hover:not([data-ignore-hover]),
+        .sidebar :focus-visible
+      )::view-transition {
+      clip-path: inset(0 0 0 var(--sidebar));
+    }
+    :root[dir="rtl"][data-layout="collapsed"]:not([data-theme-switching]):has(
+        .sidebar:hover:not([data-ignore-hover]),
+        .sidebar :focus-visible
+      )::view-transition {
+      clip-path: inset(0 var(--sidebar) 0 0);
+    }
+  }
+  @media (max-width: 1199px) {
+    .sidebar {
+      view-transition-name: navigation-panel;
+      view-transition-class: fixed-ui;
+    }
+    .menu-backdrop {
+      view-transition-name: navigation-backdrop;
+      view-transition-class: fixed-ui;
+    }
+  }
+  ::view-transition-group(.fixed-ui) {
+    z-index: 1;
+    animation: none;
+  }
+  ::view-transition-old(.fixed-ui) {
+    display: none;
+  }
+  ::view-transition-new(.fixed-ui) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  .rating-chart svg,
+  .sessions-line {
+    animation: draw-series var(--motion-chart) var(--ease-standard);
+  }
+  .bar-stack,
+  .week > div > div {
+    transform-origin: bottom;
+    animation: rise-series var(--motion-chart) var(--ease-standard);
+    transition:
+      filter var(--motion-hover),
+      background-color var(--motion-group);
+  }
+  .ring.large circle:last-child {
+    animation: draw-ring 900ms var(--ease-standard);
+  }
+  .column em,
+  .week em,
+  .heat-row em,
+  .axis em {
+    animation: fade-in 140ms ease-out;
+  }
+  .heat-row > div {
+    transition: background-color var(--motion-group);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    translate: 0 -5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes popup-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 6px;
+  }
+}
+@keyframes keep-drawer {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+@keyframes unfold {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes fold {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@keyframes draw-series {
+  from {
+    clip-path: inset(-30px 100% -30px -10px);
+  }
+  to {
+    clip-path: inset(-30px -10px -30px -10px);
+  }
+}
+@keyframes rise-series {
+  from {
+    transform: scaleY(0.03);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes draw-ring {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) {
+    opacity: 0;
+  }
+}
+
+/* Chuyển màu trên một ảnh duy nhất, tránh nội suy lại từng dòng và từng ô. */
+:root[data-theme-switching] {
+  view-transition-name: theme-surface;
+}
+:root[data-theme-switching] :is(.gear, .sidebar, .menu-backdrop) {
+  view-transition-name: none;
+}
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+::view-transition-group(theme-surface),
+::view-transition-new(theme-surface) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(theme-surface) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: fade-out 360ms cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+::view-transition {
+  pointer-events: none;
+}
