@@ -1,0 +1,132 @@
+.attendance-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shift-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: var(--btn-radius);
+  color: var(--heading);
+  background: var(--hover);
+  white-space: nowrap;
+}
+.shift-trigger:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.shift-trigger > i {
+  color: var(--primary);
+}
+.attendance-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: var(--btn-radius);
+  background: var(--tint);
+  color: var(--heading);
+  white-space: nowrap;
+}
+.attendance-trigger:hover {
+  background: color-mix(in srgb, var(--tone) 24%, transparent);
+}
+.attendance-trigger > i {
+  color: var(--tone);
+}
+.attendance-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.attendance-pop {
+  width: min(320px, calc(100vw - 32px));
+}
+.attendance-status {
+  padding: 2px 8px;
+  border-radius: var(--r);
+  background: var(--tint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.attendance-pop-time {
+  background: var(--hover);
+  padding: 12px 14px;
+  border-radius: var(--r);
+  display: grid;
+  gap: 5px;
+}
+.attendance-pop-time strong,
+.attendance-value {
+  font-size: 23px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.attendance-actions {
+  gap: 8px;
+}
+.attendance-actions .btn {
+  padding-inline: 12px;
+}
+.attendance-page {
+  gap: var(--gap);
+}
+.attendance-page-head {
+  margin-block-end: 2px;
+}
+.attendance-summary {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: var(--gap);
+}
+.attendance-summary h2 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.attendance-summary .card {
+  gap: 12px;
+}
+.attendance-empty {
+  padding: 0 var(--card-padding) var(--card-padding);
+}
+@media (max-width: 1200px) {
+  .attendance-trigger-label,
+  .shift-trigger span {
+    display: none;
+  }
+  .attendance-header-actions {
+    gap: 2px;
+  }
+  .shift-trigger,
+  .attendance-trigger {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 767px) {
+  .attendance-trigger {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .attendance-current {
+    grid-column: 1 / -1;
+  }
+  .attendance-summary .card {
+    padding: 16px;
+  }
+}
+@media (max-width: 380px) {
+  /* Giữ hai thao tác ca làm trong header mà không tạo cuộn ngang trên màn hẹp. */
+  .topbar .attendance-header-actions + .icon-btn {
+    display: none;
+  }
+}

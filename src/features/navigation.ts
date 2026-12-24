@@ -127,6 +127,7 @@ export const nav: Group[] = [
   ["Chat", "Trò chuyện", "chat", "chat"],
   ["Calendar", "Lịch", "calendar", "calendar"],
   ["Kanban", "Kanban", "grid", "kanban"],
+  ["Shift management", "Quản lý ca làm", "time-five", "shifts"],
   [
     "Projects",
     "Dự án",

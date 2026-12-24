@@ -3,6 +3,7 @@ import { ReactNode, useState, useEffect, useMemo, ViewTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { brand } from "@/config";
+import { ShiftHeaderLink, WorkStatus } from "@/modules/attendance/header";
 import { NavigationLoading } from "./navigation-loading";
 import { AppFrame, type NavEntry } from "@/ui/layout";
 import { Logo } from "@/ui/logo";
@@ -126,6 +127,10 @@ function TopBar({
         <kbd>⌘K</kbd>
       </button>
       <div className="grow" />
+      <div className="attendance-header-actions">
+        <WorkStatus />
+        <ShiftHeaderLink />
+      </div>
       <Menu
         trigger={
           <button

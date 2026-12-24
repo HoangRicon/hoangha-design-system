@@ -16,6 +16,8 @@ import "@/ui/styles/loading.css";
 import { createThemeScript } from "@/ui/preferences";
 import { DesignSystemProvider } from "@/ui/provider";
 import { Shell } from "@/features/shell";
+import { AttendanceProvider } from "@/modules/attendance/store";
+import "@/modules/attendance/styles.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 
 import "@/styles/showcase.css";
@@ -44,7 +46,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <RouteMeter />
         <AppRouterCacheProvider>
           <DesignSystemProvider {...designConfig}>
-            <Shell>{children}</Shell>
+            <AttendanceProvider>
+              <Shell>{children}</Shell>
+            </AttendanceProvider>
           </DesignSystemProvider>
         </AppRouterCacheProvider>
       </body>
