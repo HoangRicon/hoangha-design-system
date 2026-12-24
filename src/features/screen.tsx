@@ -19,9 +19,6 @@ import {
 import { pages, formEntries, isAuthPage, shopEntries } from "./navigation";
 import { ModuleLoading } from "./navigation-loading";
 import dynamic from "next/dynamic";
-const Attendance = dynamic(() => import("@/modules/attendance"), {
-  loading: ModuleLoading,
-});
 const Users = dynamic(() => import("@/modules/directory"), {
   loading: ModuleLoading,
 });
@@ -202,7 +199,6 @@ function Content({ slug }: { slug: string }) {
 export function Screen({ slug }: { slug: string }) {
   const { t } = useTheme(),
     p = pages.find((row) => row[2] === slug)!;
-  if (slug === "shifts") return <Attendance />;
   if (views.some(([key]) => key === slug))
     return <Workbench view={slug as View} />;
   if (isAuthPage(slug)) return <ExtendedAuth slug={slug} />;

@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { Button, Icon, Popover, useToast } from "@/ui";
 import { useTheme } from "@/ui/theme";
 import {
   activeSession,
-  attendancePath,
   displayDuration,
   shiftById,
   statuses,
@@ -60,21 +58,6 @@ export function ClockControls() {
   );
 }
 
-export function ShiftHeaderLink() {
-  const { t } = useTheme();
-  return (
-    <Link
-      href={attendancePath}
-      className="shift-trigger"
-      aria-label={t("Manage shifts", "Quản lý ca làm")}
-      title={t("Manage shifts", "Quản lý ca làm")}
-    >
-      <Icon name="calendar-event" size={18} />
-      <span>{t("Shifts", "Ca làm")}</span>
-    </Link>
-  );
-}
-
 export function WorkStatus() {
   const { data, now, ready } = useAttendance();
   const { t, theme } = useTheme();
@@ -125,10 +108,6 @@ export function WorkStatus() {
           </div>
         )}
         <ClockControls />
-        <Link href={attendancePath} className="row">
-          <Icon name="calendar" size={18} />
-          {t("Manage and register shifts", "Quản lý và đăng ký ca")}
-        </Link>
       </div>
     </Popover>
   );
