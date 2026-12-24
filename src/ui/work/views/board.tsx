@@ -9,6 +9,8 @@ import { useStored, useTheme } from "../../theme";
 import { dayKey, type WorkActions, type WorkItem } from "../model";
 import { People } from "../components";
 
+type DropTarget = { status: number; before?: string };
+
 const palette = [
   ["#f15b50", "Coral", "San hô"],
   ["#7946f5", "Violet", "Tím"],
@@ -39,7 +41,9 @@ export default function Board({
     colorKey,
   } = useWorkSettings();
   const { t, theme } = useTheme();
-  const [hover, setHover] = useState<number | null>(null),
+  const [dropTarget, setDropTarget] = useState<DropTarget | null>(null),
+    [dragging, setDragging] = useState<string | null>(null),
+    [dragHeight, setDragHeight] = useState<number | null>(null),
     [collapsed, fold] = useState<number[]>([]);
   const names = lanes;
   const defaultColors = lanes.map(
@@ -49,30 +53,61 @@ export default function Board({
   function drop(e: React.DragEvent, status: number, before?: string) {
     e.preventDefault();
     e.stopPropagation();
-    setHover(null);
+    setDropTarget(null);
+    setDragging(null);
+    setDragHeight(null);
     const id = e.dataTransfer.getData("text/plain"),
       task = items.find((v) => v.id === id);
     if (!task || before === id) return;
     const next = items.filter((v) => v.id !== id);
-    const index = before ? next.findIndex((v) => v.id === before) : next.length;
+    const laneItems = next.filter((v) => v.status === status);
+    const lastLaneItem = laneItems.at(-1);
+    const index = before
+      ? next.findIndex((v) => v.id === before)
+      : lastLaneItem
+        ? next.findIndex((v) => v.id === lastLaneItem.id) + 1
+        : next.length;
     next.splice(index, 0, moveTo(task, status));
     save(next);
   }
-  function card(task: WorkItem) {
+  function card(task: WorkItem, statusItems: WorkItem[]) {
     const { id, category, priority, checklist, comments } = task;
     const count = checklist.filter((x) => x.done).length;
+    const cardIndex = statusItems.findIndex((item) => item.id === id);
     return (
       <Card
         key={id}
         draggable
-        className="work-card"
+        className={"work-card" + (dragging === id ? " is-dragging" : "")}
         onDragStart={(e) => {
           e.dataTransfer.clearData();
           e.dataTransfer.setData("text/plain", id);
           e.dataTransfer.effectAllowed = "move";
+          setDragging(id);
+          setDragHeight(e.currentTarget.getBoundingClientRect().height);
         }}
-        onDragEnd={() => setHover(null)}
-        onDrop={(e) => drop(e, task.status, id)}
+        onDragEnd={() => {
+          setDragging(null);
+          setDropTarget(null);
+          setDragHeight(null);
+        }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = e.currentTarget.getBoundingClientRect();
+          const before =
+            e.clientY < rect.top + rect.height / 2
+              ? id
+              : statusItems[cardIndex + 1]?.id;
+          setDropTarget({ status: task.status, before });
+        }}
+        onDrop={(e) => {
+          const target =
+            dropTarget?.status === task.status
+              ? dropTarget
+              : { status: task.status, before: id };
+          drop(e, target.status, target.before);
+        }}
       >
         <div className="row between">
           <Badge tone={tones[category]}>{categories[category]}</Badge>
@@ -176,6 +211,22 @@ export default function Board({
       </Card>
     );
   }
+  function dropSlot(status: number, before?: string) {
+    return (
+      <div
+        key={`drop-slot-${status}-${before ?? "end"}`}
+        className="work-drop-slot"
+        aria-hidden="true"
+        style={
+          {
+            "--drop-height": `${dragHeight ?? 78}px`,
+          } as CSSProperties
+        }
+      >
+        <span>{t("Drop here", "Thả vào đây")}</span>
+      </div>
+    );
+  }
   return (
     <div
       className="work-board scroll-area"
@@ -198,17 +249,17 @@ export default function Board({
             key={status}
             className="lane"
             style={{ "--lane-color": color } as CSSProperties}
-            data-drop={hover === status}
+            data-drop={dropTarget?.status === status}
             onDragOver={(e) => {
               e.preventDefault();
-              setHover(status);
+              setDropTarget({ status });
             }}
             onDragLeave={(e) => {
               if (
                 !(e.relatedTarget instanceof Node) ||
                 !e.currentTarget.contains(e.relatedTarget)
               )
-                setHover(null);
+                setDropTarget(null);
             }}
             onDrop={(e) => drop(e, status)}
           >
@@ -295,11 +346,32 @@ export default function Board({
             {!hidden && (
               <>
                 {list.length ? (
-                  list.map(card)
+                  list.flatMap((task, index) => {
+                    const target =
+                      dropTarget?.status === status ? dropTarget : null;
+                    const targetIndex = target?.before
+                      ? list.findIndex((item) => item.id === target.before)
+                      : target
+                        ? list.length
+                        : -1;
+                    const content = [];
+                    if (targetIndex === index)
+                      content.push(dropSlot(status, target?.before));
+                    content.push(card(task, list));
+                    if (
+                      index === list.length - 1 &&
+                      targetIndex === list.length
+                    )
+                      content.push(dropSlot(status));
+                    return content;
+                  })
                 ) : (
-                  <div className="lane-empty">
-                    {t("No tasks", "Không có công việc")}
-                  </div>
+                  <>
+                    {dropTarget?.status === status && dropSlot(status)}
+                    <div className="lane-empty">
+                      {t("No tasks", "Không có công việc")}
+                    </div>
+                  </>
                 )}
                 <Button
                   variant="text"

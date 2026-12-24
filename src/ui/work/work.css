@@ -250,8 +250,40 @@
   flex-direction: column;
   transition:
     box-shadow 0.23s,
-    translate 0.23s;
+    translate 0.23s,
+    opacity 0.18s ease,
+    scale 0.18s ease;
   flex: none;
+}
+.work-board .work-card.is-dragging {
+  opacity: 0.36;
+  scale: 0.985;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+.work-drop-slot {
+  min-height: var(--drop-height, 78px);
+  border: 2px dashed color-mix(in srgb, var(--lane-color) 72%, var(--border));
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--lane-color) 12%, var(--background));
+  color: var(--lane-text);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  animation: work-drop-slot-in 160ms ease both;
+}
+@keyframes work-drop-slot-in {
+  from {
+    opacity: 0;
+    translate: 0 -5px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
 }
 .work-board .work-card:active {
   cursor: grabbing;
