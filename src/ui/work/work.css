@@ -115,6 +115,7 @@
   grid-template-columns: repeat(var(--lane-count, 4), minmax(243px, 1fr));
   gap: var(--work-gutter);
   overflow-x: auto;
+  overflow-anchor: none;
   padding: 0 5px 20px;
   margin-inline: -5px;
   align-items: start;
@@ -132,7 +133,6 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   transition:
     background-color 200ms ease,
     border-color 200ms ease,
@@ -154,6 +154,7 @@
   gap: 4px;
   padding: 9px 0 0 3px;
   min-height: 40px;
+  margin-bottom: 12px;
 }
 .work-board .lane > header .grow {
   font-size: 16px;
@@ -184,6 +185,7 @@
   min-height: 118px;
   display: grid;
   place-items: center;
+  margin-bottom: 12px;
 }
 .work-board .work-check .work-track {
   background-color: color-mix(in srgb, var(--lane-color) 17%, transparent);
@@ -227,6 +229,40 @@
     0 0 0 2px var(--surface),
     0 0 0 4px var(--lane-color);
 }
+.work-column-rows {
+  display: grid;
+  gap: 12px;
+  max-block-size: 46dvh;
+  overflow: auto;
+  padding: 4px;
+  margin: -4px;
+}
+.work-column-row {
+  gap: 4px;
+}
+.work-column-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.work-column-row .icon-btn:disabled {
+  opacity: 0.35;
+}
+.work-column-add {
+  align-self: flex-start;
+}
+.work-column-sync {
+  align-items: flex-start;
+  gap: 8px;
+}
+.work-column-sync input {
+  flex: none;
+}
+.work-column-actions {
+  justify-content: flex-end;
+}
+.work-status .work-status-synced:not([data-variant="solid"]) {
+  color: color-mix(in srgb, var(--tone) 70%, var(--heading));
+}
 .lane-dot,
 .time-legend i {
   display: inline-block;
@@ -254,6 +290,7 @@
     opacity 0.18s ease,
     scale 0.18s ease;
   flex: none;
+  margin-bottom: 12px;
 }
 .work-board .work-card.is-dragging {
   opacity: 0.36;
@@ -261,34 +298,44 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 38%, transparent);
 }
 .work-drop-slot {
-  min-height: var(--drop-height, 78px);
-  border: 2px dashed color-mix(in srgb, var(--lane-color) 72%, var(--border));
+  position: relative;
+  flex: none;
+  block-size: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.work-board[data-dragging="true"] .work-drop-slot {
+  transition: block-size 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.work-drop-slot[data-open="true"] {
+  block-size: calc(var(--drop-height) + 12px);
+}
+.work-drop-slot > span {
+  position: absolute;
+  inset: 0 0 12px;
+  min-block-size: var(--drop-height);
+  border: 1px dashed var(--lane-color);
   border-radius: var(--card-radius);
-  background: color-mix(in srgb, var(--lane-color) 12%, var(--background));
+  background-color: color-mix(
+    in srgb,
+    var(--lane-color) 12%,
+    var(--background)
+  );
   color: var(--lane-text);
   display: grid;
   place-items: center;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  animation: work-drop-slot-in 160ms ease both;
 }
-@keyframes work-drop-slot-in {
-  from {
-    opacity: 0;
-    translate: 0 -5px;
-    scale: 0.98;
-  }
-  to {
-    opacity: 1;
-    translate: 0;
-    scale: 1;
+@media (prefers-reduced-motion: reduce) {
+  .work-board[data-dragging="true"] .work-drop-slot {
+    transition: none;
   }
 }
 .work-board .work-card:active {
   cursor: grabbing;
 }
-.work-board .work-card:hover {
+.work-board[data-dragging="false"] .work-card:hover {
   box-shadow: 0 4px 14px rgb(34 48 62/0.16);
   translate: 0 -2px;
 }

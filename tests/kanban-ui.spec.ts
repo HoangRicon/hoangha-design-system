@@ -1,5 +1,45 @@
 import { test, expect } from "@playwright/test";
 
+test("Khe chèn giữa hai thẻ giữ nguyên khi con trỏ đi vào chính khe đó", async ({
+  page,
+}) => {
+  await page.goto("/kanban");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "ready");
+  const lanes = page.locator(".lane");
+  const source = lanes.first().locator(".work-card").first();
+  const target = lanes.nth(1).locator(".work-card").nth(1);
+  const title = await source.locator(".work-card-title").innerText();
+  const targetTitle = await target.locator(".work-card-title").innerText();
+  const from = (await source.boundingBox())!;
+  const to = (await target.boundingBox())!;
+  await page.mouse.move(from.x + 20, from.y + 24);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 30, to.y + 24, { steps: 8 });
+  await page.mouse.move(to.x + 32, to.y + 24);
+  const slot = lanes
+    .nth(1)
+    .locator(".work-drop-slot")
+    .filter({ visible: true });
+  const beforeSecond = lanes
+    .nth(1)
+    .locator(".work-card + .work-drop-slot:visible + .work-card")
+    .filter({ hasText: targetTitle });
+  await expect(slot).toHaveCount(1);
+  for (const dx of [2, 4, 6]) {
+    await page.mouse.move(to.x + 32 + dx, to.y + 24 + dx);
+    await expect(slot).toHaveCount(1);
+    await expect(beforeSecond).toHaveCount(1);
+  }
+  await page.mouse.up();
+  await expect(lanes.nth(1).locator(".work-card-title").nth(1)).toHaveText(
+    title,
+  );
+  await page.reload();
+  await expect(lanes.nth(1).locator(".work-card-title").nth(1)).toHaveText(
+    title,
+  );
+});
+
 test("Màu Kanban tách theo cột, giữ khi tải lại và có thể khôi phục", async ({
   page,
 }) => {
@@ -38,6 +78,51 @@ test("Màu Kanban tách theo cột, giữ khi tải lại và có thể khôi ph
   await page.getByRole("button", { name: "Meetings", exact: true }).click();
   await expect(page.locator(".lane-empty")).toHaveCount(4);
   await expect(columns.first().locator("header .grow span")).toHaveText("0");
+});
+
+test("Thêm, đổi tên và sắp xếp cột theo trạng thái hiện có, đồng bộ màu sang danh sách", async ({
+  page,
+}) => {
+  await page.goto("/kanban");
+  const lanes = page.locator(".lane");
+  const doing = lanes.nth(1).locator(".work-card-title").first();
+  const title = await doing.innerText();
+  await page.getByRole("button", { name: "Manage columns" }).click();
+  const dialog = page.getByRole("dialog", { name: "Manage columns" });
+  await dialog.getByLabel("Column name 2").fill("Building");
+  await dialog.getByRole("button", { name: "Move column left 2" }).click();
+  await dialog.getByRole("button", { name: "Add column" }).click();
+  await dialog.getByLabel("Column name 5").fill("Ready for release");
+  await dialog
+    .getByRole("checkbox", { name: "Match status badges to column colors" })
+    .check();
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+
+  await expect(lanes).toHaveCount(5);
+  await expect(lanes.first().locator("header")).toContainText("Building");
+  await expect(lanes.first().locator(".work-card-title").first()).toHaveText(
+    title,
+  );
+  await expect(lanes.last().locator("header")).toContainText(
+    "Ready for release",
+  );
+  await page.reload();
+  await expect(lanes.first().locator(".work-card-title").first()).toHaveText(
+    title,
+  );
+  await page.getByRole("button", { name: "Column actions Building" }).click();
+  await page.getByRole("menuitemradio", { name: "Teal" }).click();
+
+  await page.locator(".work-views").getByText("Task list").click();
+  const row = page.getByRole("row").filter({ hasText: title });
+  const status = row.getByRole("button", { name: "Building" });
+  await expect(status.locator(".badge")).toHaveCSS("--tone", "#0c9fa5");
+  await status.click();
+  await page.getByRole("menuitem", { name: "Ready for release" }).click();
+  await page.locator(".work-views").getByText("Kanban").click();
+  await expect(lanes.last().locator(".work-card-title")).toHaveText(title);
+  await page.getByRole("button", { name: "Manage columns" }).click();
+  await expect(dialog.getByRole("checkbox")).toBeChecked();
 });
 
 test("Mũi tên chỉ hiện khi mở thanh bên bằng chuột hoặc bàn phím", async ({

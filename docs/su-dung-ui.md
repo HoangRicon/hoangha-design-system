@@ -110,12 +110,15 @@ export function Tasks() {
       laneColors: ["#7946f5", "#e6a615", "#0d9394"],
       categories: ["Đơn hàng", "Bảo hành"],
       colorKey: "orders.lanes",
+      manageColumns: true,
     }}
   />
 }
 ```
 
 Mỗi bản ghi có `id` duy nhất. Các trường `status`, `category`, `priority` và giá trị trong `assignees` là chỉ số bắt đầu từ 0. Hãy chuyển mã nghiệp vụ sang chỉ số khi đọc từ API và chuyển ngược khi lưu. Giữ thứ tự ổn định hoặc chuyển đổi dữ liệu cũ trước khi đổi thứ tự. Mặc định cột cuối là hoàn tất, loại cuối là sự kiện. Có thể đặt `completedStatus` và `eventCategory`. Khi dùng `blank` hoặc `moveTo` riêng với số cột khác bốn, truyền chỉ số hoàn tất vào tham số thứ ba. Bộ quản lý nhận dữ liệu qua `items` và trả danh sách mới qua `onChange`. Ứng dụng chủ chịu trách nhiệm xác thực, lưu, xử lý lỗi API và đồng bộ nhiều người dùng.
+
+Bật `options.manageColumns` để cho phép thêm, đổi tên và sắp xếp cột trong Kanban. Các chỉnh sửa giữ nguyên mã trạng thái của cột hiện có và được lưu trong trình duyệt theo `options.colorKey`. Chọn khóa riêng cho mỗi quy trình. Khi kết nối API, chỉ bật thêm cột nếu hệ thống chấp nhận mã trạng thái mới.
 
 ### Trạng thái và chuyển trang
 

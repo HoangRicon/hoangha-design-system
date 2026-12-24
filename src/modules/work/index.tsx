@@ -34,7 +34,7 @@ export default function Workbench({ view }: { view: View }) {
       view={view}
       items={items}
       onChange={save}
-      options={{ team }}
+      options={{ team, manageColumns: true }}
       notice={
         unavailable
           ? t(

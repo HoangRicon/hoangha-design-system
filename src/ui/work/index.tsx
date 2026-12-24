@@ -1,6 +1,6 @@
 "use client";
 import { useState, lazy, Suspense, type ReactNode } from "react";
-import { Settings, useWorkSettings, type WorkOptions } from "./settings";
+import { WorkSettings, useWorkSettings, type WorkOptions } from "./settings";
 import { PageSkeleton } from "../page-loading";
 export { blank, views, dayKey, offsetDate, moveTo } from "./model";
 export type { WorkItem, View } from "./model";
@@ -18,6 +18,7 @@ import {
 
 import { ItemEditor, People } from "./components";
 import Board from "./views/board";
+import { ColumnSettings } from "./column-settings";
 
 const Calendar = lazy(() => import("./views/calendar"));
 const Timeline = lazy(() => import("./views/timeline"));
@@ -36,9 +37,9 @@ export type WorkManagerProps = {
 };
 export function WorkManager(props: WorkManagerProps) {
   return (
-    <Settings.Provider value={props.options ?? {}}>
+    <WorkSettings options={props.options ?? {}}>
       <Workspace {...props} />
-    </Settings.Provider>
+    </WorkSettings>
   );
 }
 function Workspace({
@@ -54,8 +55,15 @@ function Workspace({
 }: WorkManagerProps) {
   const { t } = useTheme(),
     toast = useToast();
-  const { team, categories, tones, completed, eventCategory, priorities } =
-    useWorkSettings();
+  const {
+    team,
+    categories,
+    tones,
+    completed,
+    eventCategory,
+    priorities,
+    manageColumns,
+  } = useWorkSettings();
   const [draft, edit] = useState<WorkItem | null>(null),
     [deleting, remove] = useState<string[]>([]);
   const [person, select] = useState(-1),
@@ -139,6 +147,7 @@ function Workspace({
         )}
         <div className="row work-buttons">
           {actions}
+          {view === "kanban" && manageColumns && <ColumnSettings />}
           <Popover
             trigger={
               <button

@@ -12,7 +12,7 @@ import {
   Badge,
 } from "..";
 import { useTheme } from "../theme";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { choices, type WorkItem } from "./model";
 export function People({ ids, limit = 3 }: { ids: number[]; limit?: number }) {
   const { team } = useWorkSettings();
@@ -60,12 +60,21 @@ export function Status({
   item: WorkItem;
   update: (v: WorkItem) => void;
 }) {
-  const { lanes, moveTo, completed } = useWorkSettings();
+  const { lanes, columns, preferences, moveTo, completed } = useWorkSettings();
+  const columnColor = preferences.syncColors
+    ? columns.find(({ id }) => id === item.status)?.color
+    : undefined;
   return (
     <Menu
       trigger={
         <button type="button" className="work-status">
           <Badge
+            className={columnColor ? "work-status-synced" : undefined}
+            style={
+              columnColor
+                ? ({ "--tone": columnColor } as CSSProperties)
+                : undefined
+            }
             tone={
               item.status === completed
                 ? "success"
@@ -80,7 +89,7 @@ export function Status({
           </Badge>
         </button>
       }
-      items={lanes.map((label, status) => ({
+      items={columns.map(({ label, id: status }) => ({
         label,
         active: status === item.status,
         action: () => update(moveTo(item, status)),
@@ -100,7 +109,7 @@ export function ItemEditor({
   close: () => void;
 }) {
   const { t } = useTheme();
-  const { lanes, moveTo, completed, team, priorities, categories } =
+  const { statusOptions, moveTo, completed, team, priorities, categories } =
     useWorkSettings();
   const [draft, set] = useState(item),
     [allDay, setAllDay] = useState(!item.time),
@@ -178,7 +187,7 @@ export function ItemEditor({
         <div className="work-pair">
           <SelectField
             label={t("Status", "Trạng thái")}
-            options={choices(lanes)}
+            options={statusOptions}
             value={String(draft.status)}
             onChange={(e) => set(moveTo(draft, +e.target.value))}
           />

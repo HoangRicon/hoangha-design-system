@@ -1,26 +1,21 @@
 "use client";
-import { useWorkSettings } from "../settings";
-import { useState, type CSSProperties } from "react";
+import { palette, useWorkSettings } from "../settings";
+import {
+  Fragment,
+  useRef,
+  useState,
+  type CSSProperties,
+  type DragEvent,
+} from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { format, parseISO } from "date-fns";
 import { vi, enUS } from "date-fns/locale";
 import { Button, Card, Badge, Icon, IconButton, Menu } from "../..";
-import { useStored, useTheme } from "../../theme";
+import { useTheme } from "../../theme";
 import { dayKey, type WorkActions, type WorkItem } from "../model";
 import { People } from "../components";
 
-type DropTarget = { status: number; before?: string };
-
-const palette = [
-  ["#f15b50", "Coral", "San hô"],
-  ["#7946f5", "Violet", "Tím"],
-  ["#e6a615", "Amber", "Vàng"],
-  ["#2bb978", "Green", "Xanh lá"],
-  ["#1675d1", "Blue", "Xanh dương"],
-  ["#0c9fa5", "Teal", "Xanh ngọc"],
-  ["#dc518d", "Pink", "Hồng"],
-  ["#627593", "Slate", "Xám xanh"],
-] as const;
+type DropTarget = { status: number; before: string | null };
 
 export default function Board({
   items,
@@ -32,82 +27,95 @@ export default function Board({
 }: WorkActions) {
   const {
     categories,
-    lanes,
+    columns,
     priorities,
     tones,
     moveTo,
     completed,
-    laneColors,
-    colorKey,
+    setColumnColor,
   } = useWorkSettings();
   const { t, theme } = useTheme();
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null),
-    [dragging, setDragging] = useState<string | null>(null),
-    [dragHeight, setDragHeight] = useState<number | null>(null),
+    [dragging, setDragging] = useState<{ id: string; height: number } | null>(
+      null,
+    ),
     [collapsed, fold] = useState<number[]>([]);
-  const names = lanes;
-  const defaultColors = lanes.map(
-    (_, i) => laneColors?.[i] ?? palette[i % palette.length][0],
-  );
-  const [colors, setColors] = useStored<Record<number, string>>(colorKey, {});
-  function drop(e: React.DragEvent, status: number, before?: string) {
-    e.preventDefault();
-    e.stopPropagation();
+  const pointer = useRef<{ status: number; y: number } | null>(null);
+  function endDrag() {
+    pointer.current = null;
     setDropTarget(null);
     setDragging(null);
-    setDragHeight(null);
-    const id = e.dataTransfer.getData("text/plain"),
-      task = items.find((v) => v.id === id);
-    if (!task || before === id) return;
-    const next = items.filter((v) => v.id !== id);
-    const laneItems = next.filter((v) => v.status === status);
-    const lastLaneItem = laneItems.at(-1);
-    const index = before
-      ? next.findIndex((v) => v.id === before)
-      : lastLaneItem
-        ? next.findIndex((v) => v.id === lastLaneItem.id) + 1
-        : next.length;
-    next.splice(index, 0, moveTo(task, status));
+  }
+  function preview(e: DragEvent<HTMLElement>, status: number) {
+    if (!dragging) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    const y = e.clientY;
+    if (pointer.current?.status === status && pointer.current.y === y) return;
+    pointer.current = { status, y };
+
+    const lane = e.currentTarget;
+    const openSlot = lane.querySelector(':scope > [data-open="true"]');
+    const bounds = openSlot?.getBoundingClientRect();
+    // Khi khe mở rộng dưới con trỏ, nó vẫn trỏ đến thẻ đứng sau khe.
+    if (
+      dropTarget?.status === status &&
+      bounds &&
+      y >= bounds.top &&
+      y < bounds.bottom
+    )
+      return;
+    const target = e.target instanceof Element ? e.target : null;
+    const card = target?.closest("header, .lane-add")
+      ? undefined
+      : [...lane.querySelectorAll<HTMLElement>(":scope > .work-card")].find(
+          (card) => {
+            const rect = card.getBoundingClientRect();
+            return y < rect.top + rect.height / 2;
+          },
+        );
+    const before = card?.dataset.workId ?? null;
+    setDropTarget((previous) =>
+      previous?.status === status && previous.before === before
+        ? previous
+        : { status, before },
+    );
+  }
+  function drop(e: DragEvent<HTMLElement>, status: number) {
+    if (!dragging) return;
+    e.preventDefault();
+    const target =
+      dropTarget?.status === status ? dropTarget : { status, before: null };
+    const task = items.find((v) => v.id === dragging.id);
+    endDrag();
+    if (!task || target.before === task.id) return;
+    const next = items.filter((v) => v.id !== task.id);
+    const index =
+      target.before === null
+        ? next.findLastIndex((v) => v.status === status)
+        : next.findIndex((v) => v.id === target.before && v.status === status);
+    next.splice(
+      index < 0 ? next.length : index + Number(target.before === null),
+      0,
+      moveTo(task, status),
+    );
     save(next);
   }
-  function card(task: WorkItem, statusItems: WorkItem[]) {
+  function card(task: WorkItem) {
     const { id, category, priority, checklist, comments } = task;
     const count = checklist.filter((x) => x.done).length;
-    const cardIndex = statusItems.findIndex((item) => item.id === id);
     return (
       <Card
-        key={id}
         draggable
-        className={"work-card" + (dragging === id ? " is-dragging" : "")}
+        data-work-id={id}
+        className={"work-card" + (dragging?.id === id ? " is-dragging" : "")}
         onDragStart={(e) => {
           e.dataTransfer.clearData();
           e.dataTransfer.setData("text/plain", id);
           e.dataTransfer.effectAllowed = "move";
-          setDragging(id);
-          setDragHeight(e.currentTarget.getBoundingClientRect().height);
+          setDragging({ id, height: e.currentTarget.offsetHeight });
         }}
-        onDragEnd={() => {
-          setDragging(null);
-          setDropTarget(null);
-          setDragHeight(null);
-        }}
-        onDragOver={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const rect = e.currentTarget.getBoundingClientRect();
-          const before =
-            e.clientY < rect.top + rect.height / 2
-              ? id
-              : statusItems[cardIndex + 1]?.id;
-          setDropTarget({ status: task.status, before });
-        }}
-        onDrop={(e) => {
-          const target =
-            dropTarget?.status === task.status
-              ? dropTarget
-              : { status: task.status, before: id };
-          drop(e, target.status, target.before);
-        }}
+        onDragEnd={endDrag}
       >
         <div className="row between">
           <Badge tone={tones[category]}>{categories[category]}</Badge>
@@ -125,7 +133,7 @@ export default function Board({
                 icon: "edit",
                 action: () => edit(task),
               },
-              ...names.map((label, status) => ({
+              ...columns.map(({ label, id: status }) => ({
                 label,
                 active: status === task.status,
                 action: () => update(moveTo(task, status)),
@@ -211,17 +219,14 @@ export default function Board({
       </Card>
     );
   }
-  function dropSlot(status: number, before?: string) {
+  function dropSlot(status: number, before: string | null) {
     return (
       <div
-        key={`drop-slot-${status}-${before ?? "end"}`}
         className="work-drop-slot"
-        aria-hidden="true"
-        style={
-          {
-            "--drop-height": `${dragHeight ?? 78}px`,
-          } as CSSProperties
+        data-open={
+          dropTarget?.status === status && dropTarget.before === before
         }
+        aria-hidden="true"
       >
         <span>{t("Drop here", "Thả vào đây")}</span>
       </div>
@@ -230,14 +235,24 @@ export default function Board({
   return (
     <div
       className="work-board scroll-area"
-      style={{ "--lane-count": names.length } as CSSProperties}
+      data-dragging={!!dragging}
+      style={
+        {
+          "--lane-count": columns.length,
+          "--drop-height": `${dragging?.height ?? 0}px`,
+        } as CSSProperties
+      }
+      onDragLeave={(e) => {
+        const next =
+          e.relatedTarget ?? document.elementFromPoint(e.clientX, e.clientY);
+        if (next instanceof Node && e.currentTarget.contains(next)) return;
+        pointer.current = null;
+        setDropTarget(null);
+      }}
     >
-      {names.map((name, status) => {
+      {columns.map(({ label: name, id: status, color, defaultColor }) => {
         const list = items.filter((v) => v.status === status);
         const hidden = collapsed.includes(status);
-        const color =
-          palette.find(([hex]) => hex === colors[status])?.[0] ??
-          defaultColors[status];
         const toggle = () =>
           fold(
             hidden
@@ -250,17 +265,7 @@ export default function Board({
             className="lane"
             style={{ "--lane-color": color } as CSSProperties}
             data-drop={dropTarget?.status === status}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setDropTarget({ status });
-            }}
-            onDragLeave={(e) => {
-              if (
-                !(e.relatedTarget instanceof Node) ||
-                !e.currentTarget.contains(e.relatedTarget)
-              )
-                setDropTarget(null);
-            }}
+            onDragOver={(e) => preview(e, status)}
             onDrop={(e) => drop(e, status)}
           >
             <header className="row">
@@ -311,9 +316,7 @@ export default function Board({
                   className="lane-colors"
                   aria-label={t("Column color", "Màu cột")}
                   value={color}
-                  onValueChange={(value) =>
-                    setColors({ ...colors, [status]: value })
-                  }
+                  onValueChange={(value) => setColumnColor(status, value)}
                 >
                   {palette.map(([hex, en, vi]) => (
                     <Dropdown.RadioItem
@@ -330,12 +333,10 @@ export default function Board({
                     </Dropdown.RadioItem>
                   ))}
                 </Dropdown.RadioGroup>
-                {color !== defaultColors[status] && (
+                {color !== defaultColor && (
                   <Dropdown.Item
                     className="option"
-                    onSelect={() =>
-                      setColors({ ...colors, [status]: defaultColors[status] })
-                    }
+                    onSelect={() => setColumnColor(status, defaultColor)}
                   >
                     <Icon name="reset" size={18} />
                     {t("Reset color", "Đặt lại màu")}
@@ -346,33 +347,18 @@ export default function Board({
             {!hidden && (
               <>
                 {list.length ? (
-                  list.flatMap((task, index) => {
-                    const target =
-                      dropTarget?.status === status ? dropTarget : null;
-                    const targetIndex = target?.before
-                      ? list.findIndex((item) => item.id === target.before)
-                      : target
-                        ? list.length
-                        : -1;
-                    const content = [];
-                    if (targetIndex === index)
-                      content.push(dropSlot(status, target?.before));
-                    content.push(card(task, list));
-                    if (
-                      index === list.length - 1 &&
-                      targetIndex === list.length
-                    )
-                      content.push(dropSlot(status));
-                    return content;
-                  })
+                  list.map((task) => (
+                    <Fragment key={task.id}>
+                      {dropSlot(status, task.id)}
+                      {card(task)}
+                    </Fragment>
+                  ))
                 ) : (
-                  <>
-                    {dropTarget?.status === status && dropSlot(status)}
-                    <div className="lane-empty">
-                      {t("No tasks", "Không có công việc")}
-                    </div>
-                  </>
+                  <div className="lane-empty">
+                    {t("No tasks", "Không có công việc")}
+                  </div>
                 )}
+                {dropSlot(status, null)}
                 <Button
                   variant="text"
                   className="lane-add"

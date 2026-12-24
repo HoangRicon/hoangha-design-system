@@ -14,7 +14,7 @@ import {
 import { DataGrid, type GridColumn } from "../../data-grid";
 import { useTheme } from "../../theme";
 import { People, Priority, Status } from "../components";
-import { choices, type WorkActions, type WorkItem } from "../model";
+import { type WorkActions, type WorkItem } from "../model";
 export default function TaskList({
   items,
   edit,
@@ -22,8 +22,16 @@ export default function TaskList({
   remove,
   save,
 }: WorkActions) {
-  const { categories, lanes, priorities, team, pct, moveTo } =
-    useWorkSettings();
+  const {
+    categories,
+    lanes,
+    columns: statusColumns,
+    statusOptions,
+    priorities,
+    team,
+    pct,
+    moveTo,
+  } = useWorkSettings();
   const { t } = useTheme();
   const [status, filter] = useState(""),
     [query, search] = useState("");
@@ -118,7 +126,7 @@ export default function TaskList({
           label={t("Status", "Trạng thái")}
           options={[
             { label: t("All statuses", "Tất cả"), value: "" },
-            ...choices(lanes),
+            ...statusOptions,
           ]}
           value={status}
           onChange={(e) => filter(e.target.value)}
@@ -149,7 +157,7 @@ export default function TaskList({
                   <Icon name="chevron-down" size={16} />
                 </Button>
               }
-              items={lanes.map((label, status) => ({
+              items={statusColumns.map(({ label, id: status }) => ({
                 label,
                 action: () => {
                   save(
