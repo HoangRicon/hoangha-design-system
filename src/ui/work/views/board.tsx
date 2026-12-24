@@ -40,7 +40,7 @@ export default function Board({
       null,
     ),
     [collapsed, fold] = useState<number[]>([]);
-  const pointer = useRef<{ status: number; y: number } | null>(null);
+  const pointer = useRef<{ status: number; contentY: number } | null>(null);
   function endDrag() {
     pointer.current = null;
     setDropTarget(null);
@@ -50,30 +50,41 @@ export default function Board({
     if (!dragging) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
+    const body = e.currentTarget.querySelector<HTMLElement>(
+      ":scope > .lane-cards",
+    );
+    const target = e.target instanceof Element ? e.target : null;
     const y = e.clientY;
-    if (pointer.current?.status === status && pointer.current.y === y) return;
-    pointer.current = { status, y };
+    const overCards = body && body.contains(target);
+    const contentY = overCards
+      ? y - body.getBoundingClientRect().top + body.scrollTop
+      : Infinity;
+    if (
+      pointer.current?.status === status &&
+      pointer.current.contentY === contentY
+    )
+      return;
+    pointer.current = { status, contentY };
 
-    const lane = e.currentTarget;
-    const openSlot = lane.querySelector(':scope > [data-open="true"]');
+    const openSlot = body?.querySelector(':scope > [data-open="true"]');
     const bounds = openSlot?.getBoundingClientRect();
     // Khi khe mở rộng dưới con trỏ, nó vẫn trỏ đến thẻ đứng sau khe.
     if (
       dropTarget?.status === status &&
+      overCards &&
       bounds &&
       y >= bounds.top &&
       y < bounds.bottom
     )
       return;
-    const target = e.target instanceof Element ? e.target : null;
-    const card = target?.closest("header, .lane-add")
-      ? undefined
-      : [...lane.querySelectorAll<HTMLElement>(":scope > .work-card")].find(
+    const card = overCards
+      ? [...body.querySelectorAll<HTMLElement>(":scope > .work-card")].find(
           (card) => {
             const rect = card.getBoundingClientRect();
             return y < rect.top + rect.height / 2;
           },
-        );
+        )
+      : undefined;
     const before = card?.dataset.workId ?? null;
     setDropTarget((previous) =>
       previous?.status === status && previous.before === before
@@ -263,6 +274,7 @@ export default function Board({
           <section
             key={status}
             className="lane"
+            data-collapsed={hidden}
             style={{ "--lane-color": color } as CSSProperties}
             data-drop={dropTarget?.status === status}
             onDragOver={(e) => preview(e, status)}
@@ -346,19 +358,26 @@ export default function Board({
             </header>
             {!hidden && (
               <>
-                {list.length ? (
-                  list.map((task) => (
-                    <Fragment key={task.id}>
-                      {dropSlot(status, task.id)}
-                      {card(task)}
-                    </Fragment>
-                  ))
-                ) : (
-                  <div className="lane-empty">
-                    {t("No tasks", "Không có công việc")}
-                  </div>
-                )}
-                {dropSlot(status, null)}
+                <div
+                  className="lane-cards"
+                  role="region"
+                  aria-label={t("Cards in ", "Thẻ trong cột ") + name}
+                  tabIndex={0}
+                >
+                  {list.length ? (
+                    list.map((task) => (
+                      <Fragment key={task.id}>
+                        {dropSlot(status, task.id)}
+                        {card(task)}
+                      </Fragment>
+                    ))
+                  ) : (
+                    <div className="lane-empty">
+                      {t("No tasks", "Không có công việc")}
+                    </div>
+                  )}
+                  {dropSlot(status, null)}
+                </div>
                 <Button
                   variant="text"
                   className="lane-add"

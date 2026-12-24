@@ -14,6 +14,8 @@ Mở **Dự án → Danh sách việc** hoặc nhóm **Màn hình quản lý** t
 
 ### Quản lý cột Kanban
 
+Khung Kanban có chiều cao cố định theo màn hình. Cuộn dọc trong từng cột để xem thêm thẻ. Tiêu đề và nút **Thêm việc** luôn hiện, còn thanh ngang giúp mở các cột nằm ngoài màn hình.
+
 Mở nút **Quản lý cột** trên thanh công cụ để thêm cột trạng thái, đổi tên và dùng mũi tên để đổi thứ tự. Bấm **Lưu** để áp dụng. Bật **Đồng bộ màu nhãn trạng thái với màu cột** để dùng cùng màu trong Danh sách việc. Tên và thứ tự mới cũng hiện trong các menu chọn trạng thái.
 
 Mở **⋮** ở đầu cột rồi chọn một trong tám ô ở mục **Màu cột**. Dải màu, nền, số việc và thanh tiến độ của cột đổi cùng nhau. Màu nhãn trên từng thẻ vẫn biểu thị loại công việc. Chọn **Đặt lại màu** để khôi phục riêng cột đó.

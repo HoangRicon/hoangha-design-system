@@ -113,18 +113,21 @@
 .work-board {
   display: grid;
   grid-template-columns: repeat(var(--lane-count, 4), minmax(243px, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
   gap: var(--work-gutter);
+  block-size: var(--work-board-height, clamp(360px, 100dvh - 220px, 760px));
   overflow-x: auto;
+  overflow-y: hidden;
   overflow-anchor: none;
   padding: 0 5px 20px;
   margin-inline: -5px;
-  align-items: start;
   scroll-snap-type: x proximity;
 }
 .work-board .lane {
   --lane-text: color-mix(in srgb, var(--lane-color) 62%, var(--heading));
   --lane-bg: color-mix(in srgb, var(--lane-color) 10%, var(--background));
   min-width: 0;
+  min-block-size: 0;
   padding: 0 10px 10px;
   border-top: 6px solid var(--lane-color);
   border-radius: 9px;
@@ -137,6 +140,30 @@
     background-color 200ms ease,
     border-color 200ms ease,
     box-shadow 180ms ease;
+}
+.work-board .lane[data-collapsed="true"] {
+  align-self: start;
+}
+.work-board .lane-cards {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: color-mix(in srgb, var(--lane-color) 40%, var(--muted))
+    transparent;
+  padding: 2px 4px;
+  margin-inline: -4px;
+}
+.work-board .lane-cards:focus-visible {
+  outline: 2px solid var(--lane-color);
+  outline-offset: -2px;
+  border-radius: var(--card-radius);
 }
 [data-mode="dark"] .work-board .lane {
   --lane-bg: color-mix(in srgb, var(--lane-color) 14%, var(--background));
@@ -151,6 +178,7 @@
   box-shadow: inset 0 0 0 2px var(--lane-color);
 }
 .work-board .lane > header {
+  flex: none;
   gap: 4px;
   padding: 9px 0 0 3px;
   min-height: 40px;
@@ -184,6 +212,7 @@
   border-radius: var(--card-radius);
   min-height: 118px;
   display: grid;
+  flex: none;
   place-items: center;
   margin-bottom: 12px;
 }
@@ -414,12 +443,13 @@
   margin: 0;
 }
 .lane .lane-add {
+  flex: none;
   min-height: 35px;
   font-size: 14px;
   justify-content: start;
   color: var(--lane-text);
   padding-inline: 6px;
-  margin-top: -4px;
+  margin-top: 5px;
   margin-bottom: -3px;
 }
 .lane .lane-add:hover:not(:disabled) {

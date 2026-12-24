@@ -1,4 +1,57 @@
 import { test, expect } from "@playwright/test";
+import { blank } from "../src/ui/work/model";
+
+test("Mỗi cột Kanban cuộn riêng trong khung cố định", async ({ page }) => {
+  const tasks = [0, 1].flatMap((status) =>
+    Array.from({ length: 18 }, (_, index) => ({
+      ...blank("2026-01-10", status),
+      id: `scroll-${status}-${index}`,
+      title: `Task ${status}-${index}`,
+      description:
+        "A task with enough content to test scrolling inside its column.",
+    })),
+  );
+  await page.addInitScript(
+    (items) => localStorage.setItem("sneat.work.v2", JSON.stringify(items)),
+    tasks,
+  );
+  await page.goto("/kanban");
+  const board = page.locator(".work-board");
+  const lane = board.locator(".lane").nth(1);
+  const todo = page.getByRole("region", { name: "Cards in To do" });
+  const doing = page.getByRole("region", { name: "Cards in In progress" });
+  const position = (target: typeof board) =>
+    target.evaluate((el) => el.scrollTop);
+  const height = (target: typeof board) =>
+    target.evaluate((el) => el.clientHeight);
+  const heading = lane.getByRole("button", { name: /^In progress/ });
+  const addTask = lane.getByRole("button", { name: "Add task" });
+  const initialHeight = await height(board);
+
+  await expect(todo).toHaveCSS("overflow-y", "auto");
+  expect(await height(lane)).toBe(await height(board.locator(".lane").last()));
+  const headingY = (await heading.boundingBox())!.y;
+  await doing.hover();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => position(doing)).toBeGreaterThan(0);
+  expect(await position(todo)).toBe(0);
+  expect(await position(board)).toBe(0);
+  expect((await heading.boundingBox())!.y).toBe(headingY);
+  await expect(addTask).toBeInViewport();
+
+  const source = todo.locator(".work-card").first();
+  const target = doing.locator(".work-card").nth(6);
+  await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await source.dragTo(target, { targetPosition: { x: 20, y: 16 } });
+  await expect(doing.locator(".work-card-title").nth(6)).toHaveText("Task 0-0");
+  expect(await height(board)).toBe(initialHeight);
+
+  await page.setViewportSize({ width: 390, height: 820 });
+  await expect
+    .poll(() => board.evaluate((el) => el.scrollWidth > el.clientWidth))
+    .toBe(true);
+  await expect(todo).toHaveCSS("overflow-y", "auto");
+});
 
 test("Khe chèn giữa hai thẻ giữ nguyên khi con trỏ đi vào chính khe đó", async ({
   page,

@@ -120,6 +120,8 @@ Mỗi bản ghi có `id` duy nhất. Các trường `status`, `category`, `prior
 
 Bật `options.manageColumns` để cho phép thêm, đổi tên và sắp xếp cột trong Kanban. Các chỉnh sửa giữ nguyên mã trạng thái của cột hiện có và được lưu trong trình duyệt theo `options.colorKey`. Chọn khóa riêng cho mỗi quy trình. Khi kết nối API, chỉ bật thêm cột nếu hệ thống chấp nhận mã trạng thái mới.
 
+Có thể đặt biến CSS `--work-board-height` trên phần tử bọc `WorkManager` để chọn chiều cao Kanban. Mỗi cột tự cuộn phần danh sách thẻ.
+
 ### Trạng thái và chuyển trang
 
 Dùng `ContentState` trong `@hoangha/ui/feedback` với `loading`, `empty`, `error`, `onRetry` và `layout`. Có thể thay `placeholder`, `emptyContent` và thời gian chờ. `PageSkeleton` nhận `variant`, `rows` cho bảng, Gantt và Kanban, `columns` cho Kanban, `header` và `animated`. Các bố cục gồm dashboard, chart, table, kanban, calendar, gantt, page.
