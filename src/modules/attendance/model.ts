@@ -1,6 +1,5 @@
 import type { Tone } from "@/ui";
 
-export const attendancePath = "/shifts";
 export const timeZone = "Asia/Ho_Chi_Minh";
 export const timeZoneLabel = "UTC+7";
 
