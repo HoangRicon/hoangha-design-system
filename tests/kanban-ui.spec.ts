@@ -146,9 +146,19 @@ test("Thêm, đổi tên và sắp xếp cột theo trạng thái hiện có, đ
   await dialog.getByRole("button", { name: "Move column left 2" }).click();
   await dialog.getByRole("button", { name: "Add column" }).click();
   await dialog.getByLabel("Column name 5").fill("Ready for release");
-  await dialog
-    .getByRole("checkbox", { name: "Match status badges to column colors" })
-    .check();
+  const syncColors = dialog.getByRole("checkbox", {
+    name: "Match status badges to column colors",
+  });
+  await expect(syncColors).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(syncColors).toHaveCSS("border-top-width", "1px");
+  await syncColors.press("Space");
+  await expect(syncColors).toBeChecked();
+  await expect(syncColors).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  expect(
+    await syncColors.evaluate(
+      (el) => getComputedStyle(el, "::after").borderBottomWidth,
+    ),
+  ).toBe("2px");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
 
   await expect(lanes).toHaveCount(5);

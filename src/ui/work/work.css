@@ -286,6 +286,33 @@
 .work-column-sync input {
   flex: none;
 }
+@media (forced-colors: none) {
+  [data-mode="light"] .work-column-sync input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background-color: var(--surface);
+    cursor: pointer;
+    color: color-mix(in srgb, var(--primary) 65%, var(--heading));
+  }
+  [data-mode="light"] .work-column-sync input:checked {
+    border-color: currentColor;
+  }
+  [data-mode="light"] .work-column-sync input:checked::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    rotate: -45deg;
+  }
+  [data-mode="light"] .work-column-sync input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
 .work-column-actions {
   justify-content: flex-end;
 }
